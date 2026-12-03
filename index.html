@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
   <title>VaaniSign — Real-Time English Speech to Indian Sign Language 3D Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
@@ -94,7 +98,12 @@
           <span class="chip" onclick="runSample('I do not understand.')">Do not understand</span>
           <span class="chip" onclick="runSample('Are you my friend?')">Are you my friend?</span>
           <span class="chip" onclick="runSample('My name is Aarav. Thank you!')">Aarav + Thanks</span>
+          <span class="chip" onclick="runSample('I need medicine at 10:30')">Medicine at 10:30</span>
+          <span class="chip" onclick="runSample('Train ticket price is ₹500')">Train ticket ₹500</span>
           <span class="chip" onclick="runSample('A B C D E F G H I J K L M N O P Q R S T U V W X Y Z')">A–Z Two-Handed</span>
+        </div>
+        <div class="btn-row" id="pwa-install-row" style="display:none;">
+          <button class="primary" id="btn-install-pwa" onclick="installVaaniSignApp()">Install VaaniSign App</button>
         </div>
         <div class="status-msg" id="mic-status">Click <b>Mic</b> for continuous live English speech recognition (en-IN).</div>
       </div>

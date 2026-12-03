@@ -1,0 +1,25 @@
+{
+  "name": "VaaniSign — Real-Time ISL 3D Studio",
+  "short_name": "VaaniSign",
+  "description": "Real-time English Speech to Indian Sign Language (ISL) 3D Avatar & 2-Way Sign-to-Text Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050811",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

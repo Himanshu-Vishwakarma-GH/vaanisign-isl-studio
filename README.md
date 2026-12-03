@@ -8,8 +8,9 @@
 
 [![Three.js](https://img.shields.io/badge/3D_Engine-Three.js_r147-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![MediaPipe](https://img.shields.io/badge/Hand_Tracking-MediaPipe_21pt-0097A7?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
-[![ISL](https://img.shields.io/badge/Sign_Language-Indian_Sign_Language_(ISL)-38BDF8?style=for-the-badge)](#linguistic-engineering)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel_Static_HTTPS-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/new)
+[![ISL](https://img.shields.io/badge/ISL_Lexicon-245_Signs_(209_Words_%2B_36_A--Z%2F0--9)-38BDF8?style=for-the-badge)](#linguistic-engineering)
+[![PWA](https://img.shields.io/badge/Installable-PWA_Offline_Ready-818CF8?style=for-the-badge)](#install-as-an-app-pwa)
+[![Vercel](https://img.shields.io/badge/Live_Demo-Vercel_HTTPS-22C55E?style=for-the-badge&logo=vercel&logoColor=white)](https://vaanisign-isl-studio.vercel.app)
 
 </div>
 
@@ -59,9 +60,10 @@ flowchart LR
 - **Quaternion `YXZ` Slerp & Bell-Enveloped Motions:** Eliminates wrist gimbal flips and pose snapping by blending wrist quaternions and modulating cyclic motions (`wave`, `circle`, `tap`, `nod`, `shake`) with a smooth sine envelope.
 
 ### 2. Linguistic & NMM Engine (`js/isl-grammar.js`, `js/isl-assets.json`)
-- **English → ISL SOV Reordering:** Extracts time markers (`TODAY`, `TOMORROW`, `NOW`) to topic-first position, strips English copulas/articles (`is`, `am`, `are`, `a`, `the`), reorders clauses into **Subject–Object–Verb**, and moves negation/WH-words to sentence-final position.
+- **English → ISL SOV Reordering:** Extracts time markers (`TODAY`, `TOMORROW`, `NOW`, weekdays) to topic-first position, strips English copulas/articles (`is`, `am`, `are`, `a`, `the`), reorders clauses into **Subject–Object–Verb**, and moves negation/WH-words to sentence-final position.
+- **Smart Number, Currency & Time Parser:** Automatically converts times (`10:30` → `TIME 10 3 0`), currency (`₹500` → `MONEY 5 100`), and multi-digit quantities (`10`, `100`, `1000`, `2000`) into ISL numeric sequences.
 - **Facial Non-Manual Markers (NMMs) & Lip-Sync:** Drives eyebrow raise/furrow, periodic blinking, smiles/frowns, head nods/shakes/tilts (`QUESTION_WH`, `QUESTION_YN`, `NEGATION`, `HAPPY`, `SAD`, `ANGRY`, `GREETING`, `THINKING`), and syllable-level lip mouthing.
-- **Lexicon + Two-Handed ISL Fingerspelling:** **85 core ISL word/phrase signs** + **36 two-handed ISL fingerspelling (`A–Z`) and digit (`0–9`)** poses for out-of-vocabulary words.
+- **Expanded Lexicon + Two-Handed ISL Fingerspelling:** **209 core ISL word/phrase signs** (greetings, medical/emergency, travel/daily objects, places/directions, weekdays, colors, family, verbs) + **36 two-handed ISL fingerspelling (`A–Z`) and digit (`0–9`)** poses (**245 total signs**).
 
 ### 3. Visual Clarity & 2-Way Recognition (`js/webcam-sign.js`)
 - **PiP Hand Zoom Lens:** Dual-pass WebGL scissor/viewport rendering (`handPipCam`) that tracks the active hand midpoint in real time.
@@ -74,22 +76,34 @@ flowchart LR
 
 ```text
 vaanisign-isl-studio/
-├── index.html             # Modern minimal glass UI shell
+├── index.html             # Modern minimal glass UI shell & PWA meta
+├── manifest.webmanifest   # Progressive Web App manifest (installable desktop/mobile)
+├── sw.js                  # Offline service worker cache for app shell & ISL lexicon
 ├── vercel.json            # Static HTTPS config & Mic/Camera Permissions-Policy headers
 ├── .gitignore             # Git exclusions
 ├── README.md              # Product & engineering documentation
 ├── assets/
 │   ├── hero-banner.jpg    # Product showcase banner
-│   └── pipeline-showcase.jpg # 2-Way AI pipeline illustration
+│   ├── pipeline-showcase.jpg # 2-Way AI pipeline illustration
+│   ├── icon-192.png       # PWA icon (192x192)
+│   └── icon-512.png       # PWA icon (512x512)
 ├── css/
 │   └── styles.css         # Dark-glass UI styling & collapsible studio drawers
 └── js/
-    ├── isl-assets.json    # Handshapes, NMM expressions, 85 ISL signs, A-Z & 0-9 poses
-    ├── isl-grammar.js     # Pure-JS English -> ISL SOV grammar & fingerspelling engine
+    ├── isl-assets.json    # Handshapes, NMM expressions, 209 ISL signs, A-Z & 0-9 poses
+    ├── isl-grammar.js     # Pure-JS English -> ISL SOV, numbers/time & fingerspelling engine
     ├── avatar-3d.js       # Three.js rig, 2-bone IK, PiP zoom, motion trails & lip-sync
     ├── webcam-sign.js     # MediaPipe 21-point 2-way sign recognition & avatar mirroring
-    └── app.js             # Web Speech API (en-IN) & floating dock controller
+    └── app.js             # Web Speech API (en-IN), PWA install & floating dock controller
 ```
+
+---
+
+## Install as an App (PWA)
+
+VaaniSign includes `manifest.webmanifest` and an offline service worker (`sw.js`). On **Chrome / Edge (Windows, macOS, Android)**:
+1. Open the deployed Vercel HTTPS URL.
+2. Click the **Install** icon in the browser address bar (or open **Studio → Install VaaniSign App**) to run VaaniSign in its own standalone desktop/mobile window with offline text-to-sign support.
 
 ---
 

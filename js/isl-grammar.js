@@ -13,6 +13,11 @@
     [/\bthank you very much\b/gi, "THANKYOU"],
     [/\bthanks a lot\b/gi, "THANKYOU"],
     [/\bthank you\b/gi, "THANKYOU"],
+    [/\bexcuse me\b/gi, "EXCUSEME"],
+    [/\btake care\b/gi, "SAFE"],
+    [/\bno problem\b/gi, "OK"],
+    [/\bhow much\b/gi, "MANY WHAT"],
+    [/\bwhat time\b/gi, "TIME WHAT"],
     [/\bgood morning\b/gi, "GOOD MORNING"],
     [/\bgood night\b/gi, "GOOD NIGHT"],
     [/\bmy name is\b/gi, "MY NAME"],
@@ -26,6 +31,7 @@
 
   const SYNONYMS = {
     THANKYOU: "THANK-YOU",
+    EXCUSEME: "EXCUSE-ME",
     HI: "HELLO",
     HEY: "HELLO",
     BYE: "GOODBYE",
@@ -37,6 +43,8 @@
     DAD: "FATHER",
     PAPA: "FATHER",
     DADDY: "FATHER",
+    BRO: "BROTHER",
+    SIS: "SISTER",
     KID: "CHILD",
     KIDS: "CHILD",
     CHILDREN: "CHILD",
@@ -63,6 +71,45 @@
     ASSIST: "HELP",
     SUPPORT: "HELP",
     HELPING: "HELP",
+    HURT: "PAIN",
+    ACHE: "PAIN",
+    ILL: "SICK",
+    MEDS: "MEDICINE",
+    PILL: "MEDICINE",
+    PILLS: "MEDICINE",
+    TABLET: "MEDICINE",
+    CASH: "MONEY",
+    RUPEE: "MONEY",
+    RUPEES: "MONEY",
+    RS: "MONEY",
+    COST: "MONEY",
+    PRICE: "MONEY",
+    CELLPHONE: "PHONE",
+    SMARTPHONE: "MOBILE",
+    LAPTOP: "COMPUTER",
+    PC: "COMPUTER",
+    PURCHASE: "BUY",
+    BUYING: "BUY",
+    BOUGHT: "BUY",
+    SELLING: "SELL",
+    SOLD: "SELL",
+    CALLING: "CALL",
+    CALLED: "CALL",
+    SENDING: "SEND",
+    SENT: "SEND",
+    BEGIN: "START",
+    STARTING: "START",
+    DONE: "FINISH",
+    END: "FINISH",
+    FINISHED: "FINISH",
+    COMPLETE: "FINISH",
+    TRYING: "TRY",
+    TRIED: "TRY",
+    PLAYING: "PLAY",
+    PLAYED: "PLAY",
+    SINGING: "SING",
+    COOKING: "COOK",
+    WASHING: "WASH",
     WALK: "GO",
     GOING: "GO",
     WENT: "GO",
@@ -123,6 +170,14 @@
     CLASS: "SCHOOL",
     UNIVERSITY: "SCHOOL",
     APOLOGIZE: "SORRY",
+    CONGRATS: "CONGRATULATIONS",
+    QUICK: "FAST",
+    QUICKLY: "FAST",
+    SIMPLE: "EASY",
+    DIFFICULT: "HARD",
+    TOILET: "BATHROOM",
+    RESTROOM: "BATHROOM",
+    WASHROOM: "BATHROOM",
     NEVER: "NOT",
     CANNOT: "NOT",
     CANT: "NOT",
@@ -136,6 +191,9 @@
     GREAT: "GOOD",
     NICE: "GOOD",
     WELL: "GOOD",
+    TEN: "10",
+    HUNDRED: "100",
+    THOUSAND: "1000",
   };
 
   const DROP_WORDS = new Set([
@@ -145,8 +203,12 @@
     "THAT", "WHICH", "VERY", "REALLY", "JUST", "IM", "YOUVE", "WEVE", "THEYRE"
   ]);
 
-  const TIME_WORDS = new Set(["TODAY", "TOMORROW", "YESTERDAY", "NOW", "MORNING", "NIGHT", "TIME"]);
-  const GREETING_WORDS = new Set(["HELLO", "NAMASTE", "GOODBYE", "WELCOME", "PLEASE"]);
+  const TIME_WORDS = new Set([
+    "TODAY", "TOMORROW", "YESTERDAY", "NOW", "MORNING", "NIGHT", "TIME",
+    "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY",
+    "LATER", "BEFORE", "AFTER", "ALWAYS"
+  ]);
+  const GREETING_WORDS = new Set(["HELLO", "NAMASTE", "GOODBYE", "WELCOME", "PLEASE", "EXCUSE-ME"]);
   const WH_WORDS = new Set(["WHAT", "WHERE", "WHEN", "WHO", "WHY", "HOW"]);
   const NEG_WORDS = new Set(["NOT", "NO"]);
   const YN_STARTERS = new Set(["IS", "ARE", "AM", "WAS", "WERE", "DO", "DOES", "DID", "CAN", "COULD", "WILL", "WOULD", "HAVE", "HAS"]);
@@ -154,7 +216,9 @@
   const VERB_WORDS = new Set([
     "GO", "COME", "EAT", "DRINK", "SLEEP", "WORK", "LEARN", "STUDY", "HELP",
     "LIKE", "LOVE", "WANT", "NEED", "KNOW", "UNDERSTAND", "THINK", "SEE",
-    "HEAR", "SPEAK", "SIGN", "MEET", "WAIT", "STOP", "READ", "WRITE", "GIVE"
+    "HEAR", "SPEAK", "SIGN", "MEET", "WAIT", "STOP", "READ", "WRITE", "GIVE",
+    "PAY", "BUY", "SELL", "CALL", "SEND", "START", "FINISH", "TRY", "REMEMBER",
+    "FORGET", "ASK", "ANSWER", "PLAY", "SING", "COOK", "WASH", "OPEN", "CLOSE"
   ]);
 
   const SIGN_EXPRESSIONS = {
@@ -241,13 +305,28 @@
     return { glosses: deduped, expr, lexicon, fs };
   }
 
+  function expandNumbersAndTimes(text) {
+    function numTokens(nStr) {
+      if (nStr === "10" || nStr === "100" || nStr === "1000") return nStr;
+      if (nStr.length === 4 && nStr.endsWith("000") && nStr[0] !== "0") return `${nStr[0]} 1000`;
+      if (nStr.length === 3 && nStr.endsWith("00") && nStr[0] !== "0") return `${nStr[0]} 100`;
+      return nStr.split("").join(" ");
+    }
+    let out = text.replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) =>
+      `TIME ${numTokens(h)}` + (m === "00" ? "" : ` ${numTokens(m)}`)
+    );
+    out = out.replace(/[₹$]\s*(\d+)\b/g, (_, n) => `MONEY ${numTokens(n)}`);
+    out = out.replace(/\b(\d+)\b/g, (_, n) => numTokens(n));
+    return out;
+  }
+
   function translateEnglishToISL(text, assets) {
     const cleaned = (text || "").trim();
     if (!cleaned || !assets) {
       return { english: "", glosses: [], sentenceExpression: "NEUTRAL", timeline: [] };
     }
 
-    let preprocessed = cleaned;
+    let preprocessed = expandNumbersAndTimes(cleaned);
     for (const [pattern, replacement] of MULTIWORD_MAP) {
       preprocessed = preprocessed.replace(pattern, replacement);
     }

@@ -5,8 +5,28 @@ let avatarAssets = null;
 let avatarCtrl = null;
 let recognition = null;
 let liveListening = false;
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const row = document.getElementById("pwa-install-row");
+  if (row) row.style.display = "flex";
+});
+
+async function installVaaniSignApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  const row = document.getElementById("pwa-install-row");
+  if (row) row.style.display = "none";
+}
 
 async function bootstrap() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW registration skipped:", err));
+  }
   try {
     const resp = await fetch("./js/isl-assets.json");
     avatarAssets = await resp.json();

@@ -3110,6 +3110,3478 @@
       "duration": 0.85,
       "expression": "NEUTRAL",
       "category": "word"
+    },
+    "PAIN": {
+      "rPos": [
+        -0.06,
+        1.26,
+        0.28
+      ],
+      "rRot": [
+        0.4,
+        1.5,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.06,
+        1.26,
+        0.28
+      ],
+      "lRot": [
+        0.4,
+        -1.5,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "shake_both",
+      "duration": 0.85,
+      "expression": "SAD",
+      "category": "word"
+    },
+    "HOSPITAL": {
+      "rPos": [
+        -0.14,
+        1.32,
+        0.24
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "TWO",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_chest_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MEDICINE": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        0.5,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "circle_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FEVER": {
+      "rPos": [
+        -0.05,
+        1.63,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.9,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_forehead_r",
+      "duration": 0.85,
+      "expression": "SAD",
+      "category": "word"
+    },
+    "SICK": {
+      "rPos": [
+        -0.06,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.8,
+        0.0
+      ],
+      "rHand": "CLAW",
+      "lPos": [
+        0.05,
+        1.18,
+        0.26
+      ],
+      "lRot": [
+        0.2,
+        -2.9,
+        0.0
+      ],
+      "lHand": "CLAW",
+      "motion": "drop_both",
+      "duration": 0.9,
+      "expression": "SAD",
+      "category": "word"
+    },
+    "EMERGENCY": {
+      "rPos": [
+        -0.16,
+        1.44,
+        0.28
+      ],
+      "rRot": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.16,
+        1.44,
+        0.28
+      ],
+      "lRot": [
+        0.2,
+        -0.2,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "shake_both",
+      "duration": 0.8,
+      "expression": "SURPRISE",
+      "category": "word"
+    },
+    "POLICE": {
+      "rPos": [
+        -0.1,
+        1.3,
+        0.24
+      ],
+      "rRot": [
+        0.2,
+        2.7,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_chest_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FIRE": {
+      "rPos": [
+        -0.14,
+        1.28,
+        0.3
+      ],
+      "rRot": [
+        0.1,
+        2.9,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.14,
+        1.28,
+        0.3
+      ],
+      "lRot": [
+        0.1,
+        -2.9,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "wiggle_both",
+      "duration": 0.85,
+      "expression": "SURPRISE",
+      "category": "word"
+    },
+    "ACCIDENT": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.05,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        1.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "meet_center",
+      "duration": 0.8,
+      "expression": "SURPRISE",
+      "category": "word"
+    },
+    "DANGER": {
+      "rPos": [
+        -0.1,
+        1.3,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.85,
+      "expression": "ANGRY",
+      "category": "word"
+    },
+    "SAFE": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.28
+      ],
+      "rRot": [
+        0.2,
+        2.7,
+        -0.35
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.04,
+        1.26,
+        0.28
+      ],
+      "lRot": [
+        0.2,
+        -2.7,
+        0.35
+      ],
+      "lHand": "FIST",
+      "motion": "sweep_out_both",
+      "duration": 0.85,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "TRAIN": {
+      "rPos": [
+        -0.05,
+        1.22,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        1.3,
+        0.0
+      ],
+      "rHand": "TWO",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -1.3,
+        0.0
+      ],
+      "lHand": "TWO",
+      "motion": "forward_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BUS": {
+      "rPos": [
+        -0.14,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.4,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.14,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.4,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "shake_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CAR": {
+      "rPos": [
+        -0.14,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.4,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.14,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.4,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "wiggle_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "TICKET": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.1,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.05,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MONEY": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        3.0,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "PAY": {
+      "rPos": [
+        -0.06,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.3,
+        3.0,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "PHONE": {
+      "rPos": [
+        -0.12,
+        1.5,
+        0.19
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "Y_SHAPE",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_ear_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MOBILE": {
+      "rPos": [
+        -0.08,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        2.6,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "COMPUTER": {
+      "rPos": [
+        -0.1,
+        1.2,
+        0.34
+      ],
+      "rRot": [
+        1.4,
+        0.0,
+        0.0
+      ],
+      "rHand": "CLAW",
+      "lPos": [
+        0.1,
+        1.2,
+        0.34
+      ],
+      "lRot": [
+        1.4,
+        0.0,
+        0.0
+      ],
+      "lHand": "CLAW",
+      "motion": "wiggle_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BOOK": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        -1.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "PEN": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.1,
+        0.5,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "PAPER": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.4,
+        0.2,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "KEY": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.9,
+        1.2,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.05,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "nod_wrist_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "DOOR": {
+      "rPos": [
+        -0.06,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.1,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.1,
+        -0.1,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CHAIR": {
+      "rPos": [
+        -0.05,
+        1.22,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        1.2,
+        0.0
+      ],
+      "rHand": "TWO",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -1.2,
+        0.0
+      ],
+      "lHand": "TWO",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "TABLE": {
+      "rPos": [
+        -0.12,
+        1.16,
+        0.32
+      ],
+      "rRot": [
+        1.45,
+        0.0,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.12,
+        1.16,
+        0.32
+      ],
+      "lRot": [
+        1.45,
+        0.0,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BAG": {
+      "rPos": [
+        -0.14,
+        1.12,
+        0.26
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "lift_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CLOTHES": {
+      "rPos": [
+        -0.1,
+        1.28,
+        0.24
+      ],
+      "rRot": [
+        0.2,
+        2.8,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.1,
+        1.28,
+        0.24
+      ],
+      "lRot": [
+        0.2,
+        -2.8,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "pat_down_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SHOES": {
+      "rPos": [
+        -0.05,
+        1.16,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.05,
+        1.16,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "TEA": {
+      "rPos": [
+        -0.05,
+        1.46,
+        0.26
+      ],
+      "rRot": [
+        0.5,
+        1.6,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "lift_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "COFFEE": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.8,
+        1.3,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.04,
+        1.16,
+        0.32
+      ],
+      "lRot": [
+        0.8,
+        -1.3,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "circle_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MILK": {
+      "rPos": [
+        -0.1,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.1,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "pat_down_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FRUIT": {
+      "rPos": [
+        -0.08,
+        1.5,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "nod_wrist_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "RICE": {
+      "rPos": [
+        -0.04,
+        1.48,
+        0.25
+      ],
+      "rRot": [
+        0.5,
+        2.6,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "tap_mouth_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BREAD": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        1.2,
+        -1.3,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "OFFICE": {
+      "rPos": [
+        -0.06,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "O_SHAPE",
+      "lPos": [
+        0.06,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "O_SHAPE",
+      "motion": "meet_center",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BANK": {
+      "rPos": [
+        -0.06,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.06,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "BENT_V",
+      "motion": "tap_hands",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MARKET": {
+      "rPos": [
+        -0.1,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.1,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "CUP",
+      "motion": "circle_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SHOP": {
+      "rPos": [
+        -0.08,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        3.0,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.08,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        -1.2,
+        -3.0,
+        0.0
+      ],
+      "lHand": "PINCH",
+      "motion": "forward_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "ROOM": {
+      "rPos": [
+        -0.08,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.1,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.08,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.1,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BATHROOM": {
+      "rPos": [
+        -0.14,
+        1.34,
+        0.28
+      ],
+      "rRot": [
+        0.2,
+        0.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "KITCHEN": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CITY": {
+      "rPos": [
+        -0.06,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.1,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.28,
+        0.32
+      ],
+      "lRot": [
+        0.1,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "VILLAGE": {
+      "rPos": [
+        -0.05,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.4,
+        1.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.28,
+        0.32
+      ],
+      "lRot": [
+        0.4,
+        -1.1,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "meet_center",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "ROAD": {
+      "rPos": [
+        -0.08,
+        1.2,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.08,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "AIRPORT": {
+      "rPos": [
+        -0.16,
+        1.44,
+        0.32
+      ],
+      "rRot": [
+        1.1,
+        0.4,
+        0.0
+      ],
+      "rHand": "ILY",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "forward_r",
+      "duration": 0.9,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "STATION": {
+      "rPos": [
+        -0.06,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.2,
+        0.0
+      ],
+      "rHand": "TWO",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "LEFT": {
+      "rPos": [
+        0.16,
+        1.32,
+        0.3
+      ],
+      "rRot": [
+        1.3,
+        -1.4,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.16,
+        1.32,
+        0.3
+      ],
+      "lRot": [
+        1.3,
+        -1.4,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "sweep_out_both",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "RIGHT": {
+      "rPos": [
+        -0.22,
+        1.32,
+        0.3
+      ],
+      "rRot": [
+        1.3,
+        1.4,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "sweep_out_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "UP": {
+      "rPos": [
+        -0.14,
+        1.48,
+        0.28
+      ],
+      "rRot": [
+        0.1,
+        0.2,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "lift_r",
+      "duration": 0.7,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "DOWN": {
+      "rPos": [
+        -0.14,
+        1.14,
+        0.3
+      ],
+      "rRot": [
+        2.9,
+        0.2,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pat_down_r",
+      "duration": 0.7,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "NEAR": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        2.4,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.05,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -2.4,
+        0.0
+      ],
+      "lHand": "CUP",
+      "motion": "meet_center",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FAR": {
+      "rPos": [
+        -0.18,
+        1.28,
+        0.34
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "THUMB_UP",
+      "lPos": [
+        0.06,
+        1.28,
+        0.3
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "THUMB_UP",
+      "motion": "forward_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "INSIDE": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.1,
+        0.5,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "CUP",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "OUTSIDE": {
+      "rPos": [
+        -0.14,
+        1.28,
+        0.34
+      ],
+      "rRot": [
+        0.4,
+        0.4,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "CUP",
+      "motion": "sweep_out_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MONDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "TUESDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "WEDNESDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "THREE",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "THURSDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "FOUR",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FRIDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "RING_G",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SATURDAY": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SUNDAY": {
+      "rPos": [
+        -0.18,
+        1.44,
+        0.28
+      ],
+      "rRot": [
+        0.1,
+        0.2,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.18,
+        1.44,
+        0.28
+      ],
+      "lRot": [
+        0.1,
+        -0.2,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "circle_both",
+      "duration": 0.85,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "WEEK": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.2,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MONTH": {
+      "rPos": [
+        -0.04,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.05,
+        1.22,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "YEAR": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.04,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "circle_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "HOUR": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.04,
+        1.22,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "circle_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MINUTE": {
+      "rPos": [
+        -0.04,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.04,
+        1.22,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "nod_wrist_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "LATER": {
+      "rPos": [
+        -0.14,
+        1.32,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        1.2,
+        0.0
+      ],
+      "rHand": "L_SHAPE",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BEFORE": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        2.8,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.26,
+        0.34
+      ],
+      "lRot": [
+        0.2,
+        -2.8,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "pull_in_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "AFTER": {
+      "rPos": [
+        -0.06,
+        1.26,
+        0.34
+      ],
+      "rRot": [
+        0.2,
+        2.8,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.26,
+        0.3
+      ],
+      "lRot": [
+        0.2,
+        -2.8,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "ALWAYS": {
+      "rPos": [
+        -0.14,
+        1.36,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        0.3,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "circle_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "ALL": {
+      "rPos": [
+        -0.1,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        2.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.1,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.3,
+        -2.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "circle_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MANY": {
+      "rPos": [
+        -0.14,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        3.0,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.14,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        -1.2,
+        -3.0,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "wiggle_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "MORE": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.4,
+        1.5,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.05,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.4,
+        -1.5,
+        0.0
+      ],
+      "lHand": "PINCH",
+      "motion": "meet_center",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "LESS": {
+      "rPos": [
+        -0.1,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.1,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "pat_down_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "10": {
+      "rPos": [
+        -0.12,
+        1.34,
+        0.32
+      ],
+      "rRot": [
+        0.1,
+        0.3,
+        0.0
+      ],
+      "rHand": "THUMB_UP",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.65,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "100": {
+      "rPos": [
+        -0.12,
+        1.32,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.2,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pull_out_r",
+      "duration": 0.65,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "1000": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.2,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "tap_hands",
+      "duration": 0.7,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "RED": {
+      "rPos": [
+        -0.04,
+        1.5,
+        0.23
+      ],
+      "rRot": [
+        0.2,
+        2.7,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pat_down_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BLUE": {
+      "rPos": [
+        -0.14,
+        1.34,
+        0.3
+      ],
+      "rRot": [
+        0.1,
+        0.2,
+        0.0
+      ],
+      "rHand": "FOUR",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "GREEN": {
+      "rPos": [
+        -0.14,
+        1.34,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        0.8,
+        0.0
+      ],
+      "rHand": "RING_G",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "YELLOW": {
+      "rPos": [
+        -0.14,
+        1.34,
+        0.3
+      ],
+      "rRot": [
+        0.1,
+        0.2,
+        0.0
+      ],
+      "rHand": "Y_SHAPE",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "shake_r",
+      "duration": 0.75,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "WHITE": {
+      "rPos": [
+        -0.04,
+        1.26,
+        0.27
+      ],
+      "rRot": [
+        0.2,
+        2.8,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pull_out_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BLACK": {
+      "rPos": [
+        -0.04,
+        1.63,
+        0.22
+      ],
+      "rRot": [
+        1.3,
+        1.5,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "sweep_out_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "HOT": {
+      "rPos": [
+        -0.05,
+        1.48,
+        0.25
+      ],
+      "rRot": [
+        0.3,
+        2.8,
+        0.0
+      ],
+      "rHand": "CLAW",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pull_out_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "COLD": {
+      "rPos": [
+        -0.1,
+        1.24,
+        0.28
+      ],
+      "rRot": [
+        0.3,
+        1.5,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.1,
+        1.24,
+        0.28
+      ],
+      "lRot": [
+        0.3,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "shake_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "NEW": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        2.9,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_r",
+      "duration": 0.8,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "OLD": {
+      "rPos": [
+        -0.04,
+        1.46,
+        0.24
+      ],
+      "rRot": [
+        0.3,
+        2.5,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pat_down_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FAST": {
+      "rPos": [
+        -0.08,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.3,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.08,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        1.2,
+        -1.3,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "pull_in_both",
+      "duration": 0.7,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SLOW": {
+      "rPos": [
+        -0.05,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.4,
+        0.2,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        1.4,
+        -0.2,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "lift_r",
+      "duration": 0.95,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "EASY": {
+      "rPos": [
+        -0.06,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.06,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "CUP",
+      "motion": "brush_up_both",
+      "duration": 0.8,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "HARD": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.1,
+        1.2,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        1.1,
+        -1.2,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "tap_hands",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CLEAN": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "HUNGRY": {
+      "rPos": [
+        -0.03,
+        1.24,
+        0.26
+      ],
+      "rRot": [
+        0.3,
+        2.8,
+        0.0
+      ],
+      "rHand": "CUP",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pat_down_r",
+      "duration": 0.85,
+      "expression": "SAD",
+      "category": "word"
+    },
+    "THIRSTY": {
+      "rPos": [
+        -0.03,
+        1.42,
+        0.22
+      ],
+      "rRot": [
+        1.2,
+        2.9,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "pat_down_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BUSY": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        1.4,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "shake_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FREE": {
+      "rPos": [
+        -0.08,
+        1.28,
+        0.3
+      ],
+      "rRot": [
+        0.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.08,
+        1.28,
+        0.3
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "sweep_out_both",
+      "duration": 0.85,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "OPEN": {
+      "rPos": [
+        -0.05,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -0.1,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "sweep_out_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CLOSE": {
+      "rPos": [
+        -0.14,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.1,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.14,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -0.1,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "meet_center",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BUY": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        -1.2,
+        3.0,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SELL": {
+      "rPos": [
+        -0.08,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        2.7,
+        0.0
+      ],
+      "rHand": "PINCH",
+      "lPos": [
+        0.08,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.3,
+        -2.7,
+        0.0
+      ],
+      "lHand": "PINCH",
+      "motion": "shake_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "CALL": {
+      "rPos": [
+        -0.06,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.3,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "pull_in_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SEND": {
+      "rPos": [
+        -0.05,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.2,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "START": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.4,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.04,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.4,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "nod_wrist_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FINISH": {
+      "rPos": [
+        -0.12,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "OPEN",
+      "lPos": [
+        0.12,
+        1.28,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "OPEN",
+      "motion": "sweep_out_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "TRY": {
+      "rPos": [
+        -0.1,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        1.4,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.1,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        0.3,
+        -1.4,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "forward_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "REMEMBER": {
+      "rPos": [
+        -0.08,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "THUMB_UP",
+      "lPos": [
+        0.06,
+        1.24,
+        0.3
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "THUMB_UP",
+      "motion": "tap_forehead_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "FORGET": {
+      "rPos": [
+        -0.06,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.7,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.23,
+        0.94,
+        0.15
+      ],
+      "lRot": [
+        0.25,
+        -0.35,
+        0.1
+      ],
+      "lHand": "REST",
+      "motion": "sweep_out_r",
+      "duration": 0.85,
+      "expression": "THINKING",
+      "category": "word"
+    },
+    "ASK": {
+      "rPos": [
+        -0.05,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_both",
+      "duration": 0.8,
+      "expression": "QUESTION_YN",
+      "category": "word"
+    },
+    "ANSWER": {
+      "rPos": [
+        -0.04,
+        1.48,
+        0.25
+      ],
+      "rRot": [
+        0.2,
+        2.2,
+        0.0
+      ],
+      "rHand": "POINT",
+      "lPos": [
+        0.06,
+        1.44,
+        0.28
+      ],
+      "lRot": [
+        0.2,
+        -2.2,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "forward_both",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "PLAY": {
+      "rPos": [
+        -0.14,
+        1.28,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.3,
+        0.0
+      ],
+      "rHand": "Y_SHAPE",
+      "lPos": [
+        0.14,
+        1.28,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.3,
+        0.0
+      ],
+      "lHand": "Y_SHAPE",
+      "motion": "shake_both",
+      "duration": 0.85,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "SING": {
+      "rPos": [
+        -0.1,
+        1.32,
+        0.32
+      ],
+      "rRot": [
+        0.3,
+        0.8,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.08,
+        1.22,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "wave_r",
+      "duration": 0.9,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "COOK": {
+      "rPos": [
+        -0.04,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.3,
+        0.2,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "shake_r",
+      "duration": 0.8,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "WASH": {
+      "rPos": [
+        -0.04,
+        1.22,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        1.3,
+        0.0
+      ],
+      "rHand": "FIST",
+      "lPos": [
+        0.04,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        1.2,
+        -1.3,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "circle_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BROTHER": {
+      "rPos": [
+        -0.07,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "L_SHAPE",
+      "lPos": [
+        0.05,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -1.4,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "pat_down_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SISTER": {
+      "rPos": [
+        -0.07,
+        1.5,
+        0.23
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "L_SHAPE",
+      "lPos": [
+        0.05,
+        1.24,
+        0.32
+      ],
+      "lRot": [
+        1.3,
+        -1.4,
+        0.0
+      ],
+      "lHand": "POINT",
+      "motion": "pat_down_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "SON": {
+      "rPos": [
+        -0.08,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.3
+      ],
+      "lRot": [
+        -1.3,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "drop_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "DAUGHTER": {
+      "rPos": [
+        -0.08,
+        1.5,
+        0.23
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.06,
+        1.18,
+        0.3
+      ],
+      "lRot": [
+        -1.3,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "drop_both",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "HUSBAND": {
+      "rPos": [
+        -0.04,
+        1.62,
+        0.22
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.3,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "meet_center",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "WIFE": {
+      "rPos": [
+        -0.04,
+        1.5,
+        0.23
+      ],
+      "rRot": [
+        0.2,
+        2.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.04,
+        1.2,
+        0.32
+      ],
+      "lRot": [
+        0.3,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FIST",
+      "motion": "meet_center",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
+    },
+    "BABY": {
+      "rPos": [
+        -0.08,
+        1.2,
+        0.3
+      ],
+      "rRot": [
+        -1.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.08,
+        1.2,
+        0.3
+      ],
+      "lRot": [
+        -1.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "shake_both",
+      "duration": 0.9,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "CONGRATULATIONS": {
+      "rPos": [
+        -0.05,
+        1.26,
+        0.32
+      ],
+      "rRot": [
+        0.2,
+        1.5,
+        0.0
+      ],
+      "rHand": "FLAT",
+      "lPos": [
+        0.05,
+        1.26,
+        0.32
+      ],
+      "lRot": [
+        0.2,
+        -1.5,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "clap_twice",
+      "duration": 0.9,
+      "expression": "HAPPY",
+      "category": "word"
+    },
+    "EXCUSE-ME": {
+      "rPos": [
+        -0.05,
+        1.24,
+        0.32
+      ],
+      "rRot": [
+        1.2,
+        0.4,
+        0.0
+      ],
+      "rHand": "BENT_V",
+      "lPos": [
+        0.06,
+        1.18,
+        0.32
+      ],
+      "lRot": [
+        -1.35,
+        3.14,
+        0.0
+      ],
+      "lHand": "FLAT",
+      "motion": "forward_r",
+      "duration": 0.85,
+      "expression": "NEUTRAL",
+      "category": "word"
     }
   },
   "fingerspelling": {
