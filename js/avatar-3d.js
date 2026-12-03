@@ -1,162 +1,14 @@
 /**
- * VaaniSign — Stylized-Realistic PBR 3D Indian Sign Language (ISL) Humanoid Avatar.
- * Styled to match the VaaniSign product aesthetic:
- *   - Sleek dark-charcoal long-sleeve pullover with tailored wrist cuffs
- *   - Smooth stylized-realistic sculpted head, eyes, lips, and fitted hair
- *   - Dual cyan (#38bdf8) + violet (#a78bfa) studio rim lighting & ACESFilmicToneMapping
- *   - Crisp articulated 30+ DOF fingers with subtle joint crease definition & glossy nails
- *   - 2-Bone Analytical Arm IK, YXZ Quaternion slerp, PiP Hand Zoom, Smooth Spline Trails & Lip-Sync
+ * Three.js 3D Indian Sign Language (ISL) Humanoid Avatar Engine.
+ * Features:
+ *   - 2-Bone Analytical Arm IK + shoulder follow-through
+ *   - Per-joint 5-finger + 3-axis thumb kinematics
+ *   - Euler YXZ Quaternion slerp wrist interpolation
+ *   - Bell-enveloped dynamic sign motions
+ *   - Picture-in-Picture Hand Zoom Lens + 3D Fingertip Motion Trails
+ *   - NMM Facial Expressions + Lip-Sync / ISL Mouthing
  */
 (function (global) {
-  function makeSkinTextures() {
-    const c = document.createElement("canvas");
-    c.width = 256; c.height = 256;
-    const ctx = c.getContext("2d");
-    const grad = ctx.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0, "#e3a882");
-    grad.addColorStop(0.55, "#da9c76");
-    grad.addColorStop(1, "#cf8f69");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1600; i++) {
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255,228,205,0.025)" : "rgba(140,75,45,0.022)";
-      ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
-    }
-    const map = new THREE.CanvasTexture(c);
-    map.encoding = THREE.sRGBEncoding;
-
-    const b = document.createElement("canvas");
-    b.width = 256; b.height = 256;
-    const bctx = b.getContext("2d");
-    bctx.fillStyle = "#808080";
-    bctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 2400; i++) {
-      const v = 120 + Math.floor(Math.random() * 16);
-      bctx.fillStyle = `rgb(${v},${v},${v})`;
-      bctx.fillRect(Math.random() * 256, Math.random() * 256, 1.5, 1.5);
-    }
-    const bumpMap = new THREE.CanvasTexture(b);
-    return { map, bumpMap };
-  }
-
-  function makeIrisTexture() {
-    const c = document.createElement("canvas");
-    c.width = 256; c.height = 256;
-    const ctx = c.getContext("2d");
-    const cx = 128, cy = 128;
-    const grad = ctx.createRadialGradient(cx, cy, 18, cx, cy, 120);
-    grad.addColorStop(0.0, "#080605");
-    grad.addColorStop(0.30, "#080605");
-    grad.addColorStop(0.34, "#4f2e18");
-    grad.addColorStop(0.76, "#361e0e");
-    grad.addColorStop(0.93, "#170c06");
-    grad.addColorStop(1.0, "#0e0805");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 256);
-
-    ctx.strokeStyle = "rgba(180, 120, 72, 0.22)";
-    ctx.lineWidth = 1.2;
-    for (let a = 0; a < Math.PI * 2; a += Math.PI / 36) {
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(a) * 40, cy + Math.sin(a) * 40);
-      ctx.lineTo(cx + Math.cos(a) * 110, cy + Math.sin(a) * 110);
-      ctx.stroke();
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
-
-  function makeSweaterTexture() {
-    const c = document.createElement("canvas");
-    c.width = 128; c.height = 128;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#2b313f";
-    ctx.fillRect(0, 0, 128, 128);
-    for (let y = 0; y < 128; y += 2) {
-      ctx.fillStyle = y % 4 === 0 ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.045)";
-      ctx.fillRect(0, y, 128, 1);
-    }
-    const tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(5, 5);
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
-
-  function createSculptedHeadGeometry() {
-    const geo = new THREE.SphereGeometry(0.106, 56, 48);
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      let x = pos.getX(i);
-      let y = pos.getY(i);
-      let z = pos.getZ(i);
-
-      x *= 0.89;
-      y *= 1.11;
-      z *= 0.96;
-
-      // Soft youthful jawline taper & rounded chin
-      if (y < -0.012) {
-        const jawT = Math.min(1.0, (-0.012 - y) / 0.106);
-        x *= 1.0 - jawT * 0.28;
-        if (z > 0.02) z += jawT * 0.008 * Math.max(0, 1 - Math.abs(x) * 14);
-      }
-
-      // Soft zygomatic cheek fullness
-      if (y > -0.035 && y < 0.016 && z > 0.04) {
-        const cheek = Math.exp(-Math.pow((Math.abs(x) - 0.045) / 0.024, 2)) * Math.exp(-Math.pow((y + 0.010) / 0.024, 2));
-        z += cheek * 0.0065;
-      }
-
-      // Gentle eye socket recess
-      if (y > -0.006 && y < 0.032 && z > 0.055) {
-        const socket = Math.exp(-Math.pow((Math.abs(x) - 0.033) / 0.018, 2)) * Math.exp(-Math.pow((y - 0.012) / 0.015, 2));
-        z -= socket * 0.011;
-      }
-
-      // Subtle brow ridge
-      if (y >= 0.024 && y < 0.046 && z > 0.055) {
-        const brow = Math.exp(-Math.pow((y - 0.033) / 0.011, 2)) * Math.max(0, 1 - Math.abs(x) * 11);
-        z += brow * 0.005;
-      }
-
-      pos.setXYZ(i, x, y, z);
-    }
-    geo.computeVertexNormals();
-    return geo;
-  }
-
-  function createAnatomicalLathe(profile, segs) {
-    const pts = profile.map(([r, y]) => new THREE.Vector2(r, y));
-    return new THREE.LatheGeometry(pts, segs || 22);
-  }
-
-  function createSculptedPalmGeometry(side) {
-    const shape = new THREE.Shape();
-    const tX = side * 0.033;
-    const pX = -side * 0.031;
-    const wT = side * 0.023;
-    const wP = -side * 0.022;
-    shape.moveTo(wP, 0.006);
-    shape.quadraticCurveTo(0, 0.002, wT, 0.006);
-    shape.quadraticCurveTo(side * 0.035, 0.038, tX, 0.082);
-    shape.quadraticCurveTo(side * 0.008, 0.088, pX, 0.078);
-    shape.quadraticCurveTo(-side * 0.031, 0.042, wP, 0.006);
-
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.011,
-      bevelEnabled: true,
-      bevelThickness: 0.0065,
-      bevelSize: 0.0045,
-      bevelSegments: 5,
-      curveSegments: 14,
-    });
-    geo.translate(0, 0, -0.0055);
-    geo.computeVertexNormals();
-    return geo;
-  }
-
   function initAvatarEngine(ASSETS) {
     const HANDSHAPES = ASSETS.handshapes;
     const EXPRESSIONS = ASSETS.expressions;
@@ -183,70 +35,60 @@
 
     function clonePose(p) {
       return {
-        rPos: p.rPos.slice(), lPos: p.lPos.slice(),
-        rRot: p.rRot.slice(), lRot: p.lRot.slice(),
-        rHand: p.rHand || "REST", lHand: p.lHand || "REST",
-        motion: p.motion || "hold", duration: p.duration || 0.75,
+        rPos: p.rPos.slice(),
+        lPos: p.lPos.slice(),
+        rRot: p.rRot.slice(),
+        lRot: p.lRot.slice(),
+        rHand: p.rHand || "REST",
+        lHand: p.lHand || "REST",
+        motion: p.motion || "hold",
+        duration: p.duration || 0.75,
         expression: p.expression || "NEUTRAL",
       };
     }
 
     const host = document.getElementById("canvas-host");
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(37, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 30);
+    const camera = new THREE.PerspectiveCamera(40, host.clientWidth / Math.max(1, host.clientHeight), 0.1, 30);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
     renderer.autoClear = false;
     host.appendChild(renderer.domElement);
 
-    if (THREE.RoomEnvironment) {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-      pmrem.dispose();
-    }
-
-    // Studio key + dual cyan/violet rim lighting matching VaaniSign banner
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.36));
-    const keyLight = new THREE.DirectionalLight(0xfff5ea, 1.02);
-    keyLight.position.set(1.2, 2.5, 2.7);
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.68));
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.15);
+    keyLight.position.set(1.6, 2.8, 2.6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const cyanRim = new THREE.DirectionalLight(0x38bdf8, 0.85);
-    cyanRim.position.set(-2.3, 1.9, -1.3);
-    scene.add(cyanRim);
-
-    const violetRim = new THREE.DirectionalLight(0xa78bfa, 0.82);
-    violetRim.position.set(2.3, 1.8, -1.4);
-    scene.add(violetRim);
-
-    const fillLight = new THREE.DirectionalLight(0xbfdbfe, 0.35);
-    fillLight.position.set(-1.5, 1.4, 2.0);
+    const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.52);
+    fillLight.position.set(-2.2, 1.8, 1.5);
     scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    rimLight.position.set(0.0, 2.2, -2.2);
+    scene.add(rimLight);
 
     const floor = new THREE.Mesh(
       new THREE.CircleGeometry(2.4, 48),
-      new THREE.MeshStandardMaterial({ color: 0x070b14, roughness: 0.9, metalness: 0.08 })
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85, metalness: 0.1 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
-    const grid = new THREE.GridHelper(4.0, 18, 0x1e293b, 0x0f172a);
+    const grid = new THREE.GridHelper(4.0, 16, 0x334155, 0x1e293b);
     grid.position.y = 0.002;
     scene.add(grid);
 
+    // Camera Orbit
     const camState = {
-      theta: 0.0, phi: 1.47, radius: 1.18, target: new THREE.Vector3(0, 1.38, 0.08),
-      goalTheta: 0.0, goalPhi: 1.47, goalRadius: 1.18, goalTarget: new THREE.Vector3(0, 1.38, 0.08),
+      theta: 0.0, phi: 1.46, radius: 1.25, target: new THREE.Vector3(0, 1.38, 0.08),
+      goalTheta: 0.0, goalPhi: 1.46, goalRadius: 1.25, goalTarget: new THREE.Vector3(0, 1.38, 0.08),
       dragging: false, lastX: 0, lastY: 0,
     };
 
@@ -254,24 +96,28 @@
       document.querySelectorAll(".cam-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       if (name === "front") {
-        camState.goalTheta = 0.0; camState.goalPhi = 1.47; camState.goalRadius = 1.18; camState.goalTarget.set(0, 1.38, 0.08);
+        camState.goalTheta = 0.0; camState.goalPhi = 1.46; camState.goalRadius = 1.25; camState.goalTarget.set(0, 1.38, 0.08);
       } else if (name === "hands") {
-        camState.goalTheta = 0.10; camState.goalPhi = 1.42; camState.goalRadius = 0.74; camState.goalTarget.set(0, 1.26, 0.26);
+        camState.goalTheta = 0.12; camState.goalPhi = 1.42; camState.goalRadius = 0.78; camState.goalTarget.set(0, 1.26, 0.26);
       } else if (name === "face") {
-        camState.goalTheta = 0.0; camState.goalPhi = 1.48; camState.goalRadius = 0.56; camState.goalTarget.set(0, 1.58, 0.12);
+        camState.goalTheta = 0.0; camState.goalPhi = 1.48; camState.goalRadius = 0.62; camState.goalTarget.set(0, 1.58, 0.12);
       } else if (name === "angle") {
-        camState.goalTheta = 0.52; camState.goalPhi = 1.40; camState.goalRadius = 1.26; camState.goalTarget.set(0, 1.38, 0.10);
+        camState.goalTheta = 0.55; camState.goalPhi = 1.40; camState.goalRadius = 1.32; camState.goalTarget.set(0, 1.38, 0.10);
       }
     }
 
     renderer.domElement.addEventListener("pointerdown", (e) => {
-      camState.dragging = true; camState.lastX = e.clientX; camState.lastY = e.clientY;
+      camState.dragging = true;
+      camState.lastX = e.clientX;
+      camState.lastY = e.clientY;
     });
     window.addEventListener("pointerup", () => { camState.dragging = false; });
     window.addEventListener("pointermove", (e) => {
       if (!camState.dragging) return;
-      const dx = e.clientX - camState.lastX, dy = e.clientY - camState.lastY;
-      camState.lastX = e.clientX; camState.lastY = e.clientY;
+      const dx = e.clientX - camState.lastX;
+      const dy = e.clientY - camState.lastY;
+      camState.lastX = e.clientX;
+      camState.lastY = e.clientY;
       camState.goalTheta -= dx * 0.008;
       camState.goalPhi = Math.max(0.65, Math.min(2.15, camState.goalPhi - dy * 0.007));
     });
@@ -280,252 +126,153 @@
       camState.goalRadius = Math.max(0.45, Math.min(2.8, camState.goalRadius + e.deltaY * 0.0012));
     }, { passive: false });
 
-    // === PBR MATERIALS ===
-    const skinTex = makeSkinTextures();
-    const irisTex = makeIrisTexture();
-    const sweaterTex = makeSweaterTexture();
-
-    const matSkin = new THREE.MeshPhysicalMaterial({
-      map: skinTex.map,
-      bumpMap: skinTex.bumpMap,
-      bumpScale: 0.0006,
-      roughness: 0.48,
-      metalness: 0.01,
-      clearcoat: 0.06,
-      clearcoatRoughness: 0.65,
-      sheen: 0.30,
-      sheenColor: new THREE.Color(0xffbfa8),
-    });
-    const matSkinShade = new THREE.MeshPhysicalMaterial({
-      color: 0xc98862,
-      bumpMap: skinTex.bumpMap,
-      bumpScale: 0.0005,
-      roughness: 0.52,
-      metalness: 0.01,
-    });
-    const matJointCrease = new THREE.MeshPhysicalMaterial({
-      color: 0xb77752,
-      roughness: 0.50,
-      metalness: 0.04,
-    });
-    const matNail = new THREE.MeshPhysicalMaterial({
-      color: 0xf6dcd0,
-      roughness: 0.22,
-      clearcoat: 0.72,
-      clearcoatRoughness: 0.20,
-    });
-    const matSweater = new THREE.MeshPhysicalMaterial({
-      map: sweaterTex,
-      bumpMap: sweaterTex,
-      bumpScale: 0.0018,
-      roughness: 0.74,
-      metalness: 0.03,
-      sheen: 0.48,
-      sheenColor: new THREE.Color(0x64748b),
-    });
-    const matCuff = new THREE.MeshStandardMaterial({ color: 0x202531, roughness: 0.82 });
-    const matPants = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
-    const matHair = new THREE.MeshPhysicalMaterial({
-      color: 0x1b1615,
-      roughness: 0.54,
-      metalness: 0.04,
-      sheen: 0.32,
-      sheenColor: new THREE.Color(0x4b3b32),
-    });
-    const matEyeWhite = new THREE.MeshPhysicalMaterial({ color: 0xfafafa, roughness: 0.12, clearcoat: 0.55 });
-    const matIris = new THREE.MeshStandardMaterial({ map: irisTex, roughness: 0.22 });
-    const matCornea = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, transparent: true, opacity: 0.18, roughness: 0.02, clearcoat: 1.0, clearcoatRoughness: 0.03,
-    });
-    const matLip = new THREE.MeshPhysicalMaterial({ color: 0xb05d56, roughness: 0.36, clearcoat: 0.20 });
-    const matMouthInner = new THREE.MeshStandardMaterial({ color: 0x2b0c0e, roughness: 0.92 });
-    const matTeeth = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 });
+    // Materials & Avatar
+    const matSkin = new THREE.MeshStandardMaterial({ color: 0xd99b72, roughness: 0.55, metalness: 0.02 });
+    const matSkinShade = new THREE.MeshStandardMaterial({ color: 0xc5835a, roughness: 0.60, metalness: 0.02 });
+    const matNail = new THREE.MeshStandardMaterial({ color: 0xf4d5c4, roughness: 0.35, metalness: 0.05 });
+    const matShirt = new THREE.MeshStandardMaterial({ color: 0x284b7e, roughness: 0.72, metalness: 0.05 });
+    const matCollar = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.60 });
+    const matPants = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.80 });
+    const matHair = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.75 });
+    const matEyeWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 });
+    const matIris = new THREE.MeshStandardMaterial({ color: 0x2b1d12, roughness: 0.2 });
+    const matLip = new THREE.MeshStandardMaterial({ color: 0xa6534b, roughness: 0.45 });
+    const matMouthInner = new THREE.MeshStandardMaterial({ color: 0x3b1214, roughness: 0.9 });
 
     const avatarRoot = new THREE.Group();
     scene.add(avatarRoot);
 
-    // Lower body
     const pelvis = new THREE.Group();
     pelvis.position.set(0, 0.90, 0);
     avatarRoot.add(pelvis);
 
+    function addLimbMesh(parent, rTop, rBot, len, mat, yOffset) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, len, 18), mat);
+      m.position.y = yOffset;
+      m.castShadow = true;
+      parent.add(m);
+      return m;
+    }
     [-1, 1].forEach((side) => {
-      const thigh = new THREE.Mesh(createAnatomicalLathe([[0.068, -0.44], [0.080, -0.22], [0.092, 0.0]], 20), matPants);
-      thigh.position.x = side * 0.098;
-      thigh.castShadow = true;
-      pelvis.add(thigh);
-      const shin = new THREE.Mesh(createAnatomicalLathe([[0.048, -0.88], [0.064, -0.62], [0.066, -0.44]], 20), matPants);
-      shin.position.x = side * 0.098;
-      shin.castShadow = true;
-      pelvis.add(shin);
+      addLimbMesh(pelvis, 0.088, 0.068, 0.44, matPants, -0.22).position.x = side * 0.10;
+      addLimbMesh(pelvis, 0.065, 0.048, 0.44, matPants, -0.66).position.x = side * 0.10;
     });
-    const hipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.142, 22, 18), matPants);
-    hipMesh.scale.set(1.16, 0.72, 0.80);
+    const hipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 16), matPants);
+    hipMesh.scale.set(1.18, 0.72, 0.82);
     pelvis.add(hipMesh);
 
-    // Sleek Minimalist Charcoal Pullover Torso
     const torsoGroup = new THREE.Group();
     pelvis.add(torsoGroup);
 
-    const torsoLathe = createAnatomicalLathe([
-      [0.146, 0.00], [0.138, 0.12], [0.156, 0.25], [0.184, 0.39], [0.186, 0.47], [0.080, 0.515]
-    ], 32);
-    const torsoMesh = new THREE.Mesh(torsoLathe, matSweater);
-    torsoMesh.scale.set(1.12, 1.0, 0.72);
-    torsoMesh.castShadow = true;
-    torsoGroup.add(torsoMesh);
+    const waistMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.135, 0.24, 22), matShirt);
+    waistMesh.position.y = 0.14;
+    waistMesh.scale.set(1.05, 1.0, 0.78);
+    waistMesh.castShadow = true;
+    torsoGroup.add(waistMesh);
 
-    const shoulderYoke = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.39, 20), matSweater);
-    shoulderYoke.rotation.z = Math.PI / 2;
-    shoulderYoke.position.set(0, 0.465, 0.0);
-    shoulderYoke.scale.set(1.0, 1.0, 0.88);
-    torsoGroup.add(shoulderYoke);
+    const chestMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.145, 0.27, 24), matShirt);
+    chestMesh.position.y = 0.37;
+    chestMesh.scale.set(1.08, 1.0, 0.76);
+    chestMesh.castShadow = true;
+    torsoGroup.add(chestMesh);
 
-    const crewCollar = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.013, 12, 28), matCuff);
-    crewCollar.rotation.x = Math.PI / 2 + 0.16;
-    crewCollar.position.set(0, 0.514, 0.012);
-    torsoGroup.add(crewCollar);
+    const shoulderBar = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.41, 16), matShirt);
+    shoulderBar.rotation.z = Math.PI / 2;
+    shoulderBar.position.set(0, 0.48, 0.0);
+    shoulderBar.scale.set(1.0, 1.0, 0.85);
+    torsoGroup.add(shoulderBar);
 
-    // Anatomical Neck
+    const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.014, 10, 24), matCollar);
+    collarRing.rotation.x = Math.PI / 2 + 0.18;
+    collarRing.position.set(0, 0.515, 0.015);
+    torsoGroup.add(collarRing);
+
     const neckGroup = new THREE.Group();
-    neckGroup.position.set(0, 0.505, 0.008);
+    neckGroup.position.set(0, 0.51, 0.01);
     torsoGroup.add(neckGroup);
 
-    const neckMesh = new THREE.Mesh(
-      createAnatomicalLathe([[0.066, 0.0], [0.050, 0.04], [0.045, 0.09], [0.047, 0.13]], 24),
-      matSkin
-    );
+    const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.11, 16), matSkin);
+    neckMesh.position.y = 0.05;
     neckMesh.castShadow = true;
     neckGroup.add(neckMesh);
 
-    // Smooth Stylized-Realistic Head
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 0.184, 0.012);
+    headGroup.position.set(0, 0.17, 0.01);
     neckGroup.add(headGroup);
 
-    const headMesh = new THREE.Mesh(createSculptedHeadGeometry(), matSkin);
-    headMesh.castShadow = true;
-    headGroup.add(headMesh);
+    const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.112, 26, 22), matSkin);
+    cranium.scale.set(0.88, 1.06, 0.96);
+    cranium.castShadow = true;
+    headGroup.add(cranium);
 
-    // Clean smooth nose
-    const noseBridge = new THREE.Mesh(
-      createAnatomicalLathe([[0.012, -0.022], [0.0095, -0.004], [0.0075, 0.018]], 14),
-      matSkin
-    );
-    noseBridge.position.set(0, -0.004, 0.098);
-    noseBridge.rotation.x = -0.26;
-    headGroup.add(noseBridge);
+    const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.082, 20, 16), matSkin);
+    jaw.position.set(0, -0.042, 0.025);
+    jaw.scale.set(0.86, 0.85, 0.90);
+    headGroup.add(jaw);
 
-    const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.0115, 16, 14), matSkin);
-    noseTip.scale.set(1.06, 0.86, 1.04);
-    noseTip.position.set(0, -0.022, 0.107);
-    headGroup.add(noseTip);
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.015, 0.042, 12), matSkinShade);
+    nose.position.set(0, -0.006, 0.108);
+    nose.rotation.x = 0.35;
+    headGroup.add(nose);
 
-    // Ears
     [-1, 1].forEach((s) => {
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 14), matSkin);
-      ear.scale.set(0.38, 1.02, 0.66);
-      ear.position.set(s * 0.094, -0.006, -0.002);
-      ear.rotation.y = s * 0.16;
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), matSkinShade);
+      ear.scale.set(0.45, 1.0, 0.72);
+      ear.position.set(s * 0.098, -0.005, 0.0);
       headGroup.add(ear);
     });
 
-    // Clean fitted hair crop (smooth silhouette matching VaaniSign hero)
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.111, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.55), matHair);
-    hairCap.scale.set(0.905, 1.12, 0.985);
-    hairCap.position.set(0, 0.012, -0.006);
-    hairCap.rotation.x = -0.20;
-    headGroup.add(hairCap);
+    const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.117, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58), matHair);
+    hairTop.scale.set(0.90, 1.07, 0.99);
+    hairTop.position.set(0, 0.012, -0.008);
+    hairTop.rotation.x = -0.22;
+    headGroup.add(hairTop);
 
-    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.106, 26, 20), matHair);
-    hairBack.scale.set(0.89, 0.99, 0.88);
-    hairBack.position.set(0, 0.014, -0.022);
+    const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.112, 20, 16), matHair);
+    hairBack.scale.set(0.88, 0.95, 0.82);
+    hairBack.position.set(0, 0.008, -0.032);
     headGroup.add(hairBack);
 
-    const hairFrontEdge = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.018, 12, 28, Math.PI * 0.92), matHair);
-    hairFrontEdge.rotation.set(Math.PI * 0.56, 0, 0.14);
-    hairFrontEdge.position.set(0, 0.076, 0.028);
-    headGroup.add(hairFrontEdge);
-
-    // Eyes, Brows & Smooth Lips
-    const faceRig = { leftEyelid: null, rightEyelid: null, leftBrow: null, rightBrow: null, upperLip: null, lowerLip: null, mouthCavity: null, teeth: null, irises: [] };
-
+    const faceRig = { leftEyelid: null, rightEyelid: null, leftBrow: null, rightBrow: null, upperLip: null, lowerLip: null, mouthCavity: null };
     [-1, 1].forEach((s) => {
-      const eyeX = s * 0.034, eyeY = 0.011, eyeZ = 0.081;
-      const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.0155, 20, 18), matEyeWhite);
-      sclera.scale.set(1.06, 0.88, 0.82);
+      const eyeX = s * 0.037, eyeY = 0.015, eyeZ = 0.088;
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 14), matEyeWhite);
+      sclera.scale.set(1.05, 0.85, 0.75);
       sclera.position.set(eyeX, eyeY, eyeZ);
       headGroup.add(sclera);
 
-      const irisPivot = new THREE.Group();
-      irisPivot.position.set(eyeX, eyeY, eyeZ);
-      headGroup.add(irisPivot);
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.0085, 12, 12), matIris);
+      iris.position.set(eyeX, eyeY, eyeZ + 0.009);
+      headGroup.add(iris);
 
-      const irisDisk = new THREE.Mesh(new THREE.CircleGeometry(0.0078, 22), matIris);
-      irisDisk.position.z = 0.0132;
-      irisPivot.add(irisDisk);
-
-      const cornea = new THREE.Mesh(new THREE.SphereGeometry(0.0159, 18, 16), matCornea);
-      cornea.scale.set(1.04, 0.88, 0.86);
-      irisPivot.add(cornea);
-      faceRig.irises.push(irisPivot);
-
-      const lid = new THREE.Mesh(
-        new THREE.SphereGeometry(0.0168, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.54),
-        matSkinShade
-      );
+      const lid = new THREE.Mesh(new THREE.SphereGeometry(0.0175, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), matSkinShade);
       lid.position.set(eyeX, eyeY + 0.002, eyeZ);
-      lid.rotation.x = -Math.PI * 0.44;
+      lid.rotation.x = -Math.PI * 0.42;
       headGroup.add(lid);
       if (s < 0) faceRig.rightEyelid = lid; else faceRig.leftEyelid = lid;
 
-      const browCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-0.017, -0.002, -0.002),
-        new THREE.Vector3(0.0, 0.0032, 0.003),
-        new THREE.Vector3(0.017, -0.001, -0.004),
-      ]);
-      const brow = new THREE.Mesh(new THREE.TubeGeometry(browCurve, 14, 0.0035, 8, false), matHair);
-      brow.position.set(eyeX, eyeY + 0.025, eyeZ + 0.012);
+      const brow = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.007, 0.012), matHair);
+      brow.position.set(eyeX, eyeY + 0.028, eyeZ + 0.012);
       headGroup.add(brow);
       if (s < 0) faceRig.rightBrow = brow; else faceRig.leftBrow = brow;
     });
 
     const mouthGroup = new THREE.Group();
-    mouthGroup.position.set(0, -0.056, 0.088);
+    mouthGroup.position.set(0, -0.052, 0.095);
     headGroup.add(mouthGroup);
 
-    faceRig.mouthCavity = new THREE.Mesh(new THREE.SphereGeometry(0.013, 12, 10), matMouthInner);
-    faceRig.mouthCavity.scale.set(1.15, 0.35, 0.45);
+    faceRig.mouthCavity = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.006, 0.010), matMouthInner);
     faceRig.mouthCavity.position.z = -0.002;
-    faceRig.mouthCavity.visible = false;
     mouthGroup.add(faceRig.mouthCavity);
 
-    faceRig.teeth = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.0035, 0.005), matTeeth);
-    faceRig.teeth.position.set(0, 0.0012, 0.001);
-    faceRig.teeth.visible = false;
-    mouthGroup.add(faceRig.teeth);
-
-    const upperLipCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.018, -0.0015, -0.004),
-      new THREE.Vector3(-0.006, 0.0022, 0.004),
-      new THREE.Vector3(0.0, 0.0008, 0.005),
-      new THREE.Vector3(0.006, 0.0022, 0.004),
-      new THREE.Vector3(0.018, -0.0015, -0.004),
-    ]);
-    faceRig.upperLip = new THREE.Mesh(new THREE.TubeGeometry(upperLipCurve, 18, 0.0030, 8, false), matLip);
-    faceRig.upperLip.position.set(0, 0.0022, 0.002);
+    faceRig.upperLip = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.0065, 0.012), matLip);
+    faceRig.upperLip.position.set(0, 0.0035, 0.003);
     mouthGroup.add(faceRig.upperLip);
 
-    const lowerLipCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.016, 0.0008, -0.004),
-      new THREE.Vector3(0.0, -0.0022, 0.005),
-      new THREE.Vector3(0.016, 0.0008, -0.004),
-    ]);
-    faceRig.lowerLip = new THREE.Mesh(new THREE.TubeGeometry(lowerLipCurve, 16, 0.0034, 8, false), matLip);
-    faceRig.lowerLip.position.set(0, -0.0022, 0.002);
+    faceRig.lowerLip = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.0065, 0.012), matLip);
+    faceRig.lowerLip.position.set(0, -0.0035, 0.002);
     mouthGroup.add(faceRig.lowerLip);
 
-    // === FULL-SLEEVE ARMS & HIGH-DETAIL ARTICULATED HANDS ===
     const UPPER_ARM_LEN = 0.285;
     const FOREARM_LEN = 0.265;
 
@@ -533,85 +280,103 @@
       const root = new THREE.Group();
       root.rotation.order = "YXZ";
 
-      const palmMesh = new THREE.Mesh(createSculptedPalmGeometry(side), matSkin);
-      palmMesh.castShadow = true;
-      root.add(palmMesh);
+      const palm = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.078, 0.020), matSkin);
+      palm.position.set(0, 0.044, 0);
+      palm.castShadow = true;
+      root.add(palm);
 
-      const palmPad = new THREE.Mesh(new THREE.SphereGeometry(0.020, 14, 14), matSkinShade);
-      palmPad.scale.set(0.88, 1.35, 0.62);
-      palmPad.position.set(side * 0.020, 0.032, 0.007);
-      root.add(palmPad);
+      [-1, 1].forEach((edge) => {
+        const sideEdge = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.0095, 0.078, 12), matSkin);
+        sideEdge.position.set(edge * 0.032, 0.044, 0);
+        sideEdge.castShadow = true;
+        root.add(sideEdge);
+      });
 
-      const wristBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.018, 14), matSkin);
-      wristBridge.scale.set(1.12, 1.0, 0.60);
-      wristBridge.position.set(0, 0.005, 0);
+      const knuckleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0105, 0.068, 12), matSkin);
+      knuckleBar.rotation.z = Math.PI / 2;
+      knuckleBar.position.set(0, 0.084, 0);
+      root.add(knuckleBar);
+
+      const wristBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.023, 0.020, 14), matSkin);
+      wristBridge.scale.set(1.1, 1.0, 0.55);
+      wristBridge.position.set(0, 0.006, 0);
       root.add(wristBridge);
 
+      const palmPad = new THREE.Mesh(new THREE.SphereGeometry(0.021, 14, 14), matSkinShade);
+      palmPad.scale.set(0.90, 1.35, 0.62);
+      palmPad.position.set(side * 0.021, 0.032, 0.008);
+      root.add(palmPad);
+
       const thumbBase = new THREE.Group();
-      thumbBase.position.set(side * 0.033, 0.024, 0.009);
+      thumbBase.position.set(side * 0.035, 0.024, 0.009);
       root.add(thumbBase);
 
       const thumbOpp = new THREE.Group();
       thumbBase.add(thumbOpp);
 
       const tSeg1Len = 0.031, tSeg2Len = 0.025;
-      thumbOpp.add(new THREE.Mesh(new THREE.SphereGeometry(0.0102, 12, 12), matJointCrease));
-      const tMesh1 = new THREE.Mesh(createAnatomicalLathe([[0.010, 0], [0.0096, tSeg1Len * 0.5], [0.0088, tSeg1Len]], 12), matSkin);
+      thumbOpp.add(new THREE.Mesh(new THREE.SphereGeometry(0.0105, 10, 10), matSkinShade));
+      const tMesh1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0092, 0.0102, tSeg1Len, 12), matSkin);
+      tMesh1.position.y = tSeg1Len * 0.5;
       tMesh1.castShadow = true;
       thumbOpp.add(tMesh1);
 
       const thumbDistal = new THREE.Group();
       thumbDistal.position.y = tSeg1Len;
       thumbOpp.add(thumbDistal);
-      thumbDistal.add(new THREE.Mesh(new THREE.SphereGeometry(0.0088, 12, 12), matJointCrease));
-      const tMesh2 = new THREE.Mesh(createAnatomicalLathe([[0.0086, 0], [0.0082, tSeg2Len * 0.5], [0.0068, tSeg2Len]], 12), matSkin);
+      thumbDistal.add(new THREE.Mesh(new THREE.SphereGeometry(0.0088, 10, 10), matSkinShade));
+      const tMesh2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0072, 0.0088, tSeg2Len, 12), matSkin);
+      tMesh2.position.y = tSeg2Len * 0.5;
       tMesh2.castShadow = true;
       thumbDistal.add(tMesh2);
-      const tTip = new THREE.Mesh(new THREE.SphereGeometry(0.0068, 12, 12), matSkin);
+      const tTip = new THREE.Mesh(new THREE.SphereGeometry(0.0072, 10, 10), matSkin);
       tTip.position.y = tSeg2Len;
       thumbDistal.add(tTip);
-      const tNail = new THREE.Mesh(new THREE.BoxGeometry(0.0082, 0.010, 0.0028), matNail);
-      tNail.position.set(0, tSeg2Len * 0.72, -0.0058);
+      const tNail = new THREE.Mesh(new THREE.BoxGeometry(0.0085, 0.010, 0.003), matNail);
+      tNail.position.set(0, tSeg2Len * 0.72, -0.0062);
       thumbDistal.add(tNail);
 
       const fingers = [];
       const fingerSpecs = [
-        { name: "index",  x: side * 0.025,  y: 0.084, len: [0.035, 0.024, 0.018], r: 0.0082 },
-        { name: "middle", x: side * 0.008,  y: 0.086, len: [0.039, 0.026, 0.019], r: 0.0085 },
-        { name: "ring",   x: side * -0.009, y: 0.084, len: [0.036, 0.024, 0.018], r: 0.0080 },
-        { name: "pinky",  x: side * -0.026, y: 0.079, len: [0.028, 0.019, 0.015], r: 0.0069 },
+        { name: "index",  x: side * 0.026,  len: [0.035, 0.024, 0.018], r: 0.0083 },
+        { name: "middle", x: side * 0.009,  len: [0.039, 0.026, 0.019], r: 0.0086 },
+        { name: "ring",   x: side * -0.009, len: [0.036, 0.024, 0.018], r: 0.0081 },
+        { name: "pinky",  x: side * -0.027, len: [0.028, 0.019, 0.015], r: 0.0070 },
       ];
 
       fingerSpecs.forEach((spec, idx) => {
         const mcp = new THREE.Group();
-        mcp.position.set(spec.x, spec.y, 0);
+        mcp.position.set(spec.x, 0.086, 0);
         root.add(mcp);
-        mcp.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 1.04, 12, 12), matJointCrease));
-        const m1 = new THREE.Mesh(createAnatomicalLathe([[spec.r, 0], [spec.r * 0.92, spec.len[0] * 0.5], [spec.r * 0.88, spec.len[0]]], 12), matSkin);
+        mcp.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 1.04, 10, 10), matSkinShade));
+        const m1 = new THREE.Mesh(new THREE.CylinderGeometry(spec.r * 0.94, spec.r, spec.len[0], 12), matSkin);
+        m1.position.y = spec.len[0] * 0.5;
         m1.castShadow = true;
         mcp.add(m1);
 
         const pip = new THREE.Group();
         pip.position.y = spec.len[0];
         mcp.add(pip);
-        pip.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.90, 12, 12), matJointCrease));
-        const m2 = new THREE.Mesh(createAnatomicalLathe([[spec.r * 0.88, 0], [spec.r * 0.82, spec.len[1] * 0.5], [spec.r * 0.78, spec.len[1]]], 12), matSkin);
+        pip.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.90, 10, 10), matSkinShade));
+        const m2 = new THREE.Mesh(new THREE.CylinderGeometry(spec.r * 0.84, spec.r * 0.92, spec.len[1], 12), matSkin);
+        m2.position.y = spec.len[1] * 0.5;
         m2.castShadow = true;
         pip.add(m2);
 
         const dip = new THREE.Group();
         dip.position.y = spec.len[1];
         pip.add(dip);
-        dip.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.80, 12, 12), matJointCrease));
-        const m3 = new THREE.Mesh(createAnatomicalLathe([[spec.r * 0.78, 0], [spec.r * 0.72, spec.len[2] * 0.55], [spec.r * 0.64, spec.len[2]]], 12), matSkin);
+        dip.add(new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.80, 10, 10), matSkinShade));
+        const m3 = new THREE.Mesh(new THREE.CylinderGeometry(spec.r * 0.68, spec.r * 0.82, spec.len[2], 12), matSkin);
+        m3.position.y = spec.len[2] * 0.5;
         m3.castShadow = true;
         dip.add(m3);
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.64, 12, 12), matSkin);
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(spec.r * 0.68, 10, 10), matSkin);
         tip.position.y = spec.len[2];
         dip.add(tip);
 
-        const nail = new THREE.Mesh(new THREE.BoxGeometry(spec.r * 1.12, spec.len[2] * 0.50, 0.0026), matNail);
-        nail.position.set(0, spec.len[2] * 0.66, -spec.r * 0.68);
+        const nail = new THREE.Mesh(new THREE.BoxGeometry(spec.r * 1.15, spec.len[2] * 0.50, 0.0028), matNail);
+        nail.position.set(0, spec.len[2] * 0.66, -spec.r * 0.72);
         dip.add(nail);
         fingers.push({ idx, mcp, pip, dip });
       });
@@ -625,36 +390,31 @@
     }
 
     function createArmUnit(side) {
-      const shoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.052, 18, 16), matSweater);
+      const shoulderJoint = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 14), matShirt);
       avatarRoot.add(shoulderJoint);
 
-      // Long-sleeve pullover arm all the way to tailored wrist cuff
       const upperArmGroup = new THREE.Group();
-      const upperSleeve = new THREE.Mesh(
-        createAnatomicalLathe([[0.052, 0.0], [0.052, UPPER_ARM_LEN * 0.35], [0.043, UPPER_ARM_LEN]], 20),
-        matSweater
-      );
-      upperSleeve.castShadow = true;
-      upperArmGroup.add(upperSleeve);
+      const sleeveMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, UPPER_ARM_LEN * 0.55, 16), matShirt);
+      sleeveMesh.position.y = UPPER_ARM_LEN * 0.275;
+      sleeveMesh.castShadow = true;
+      upperArmGroup.add(sleeveMesh);
+      const armSkinMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.034, UPPER_ARM_LEN * 0.48, 16), matSkin);
+      armSkinMesh.position.y = UPPER_ARM_LEN * 0.76;
+      armSkinMesh.castShadow = true;
+      upperArmGroup.add(armSkinMesh);
       avatarRoot.add(upperArmGroup);
 
-      const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 16), matSweater);
+      const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 14), matSkin);
       avatarRoot.add(elbowJoint);
 
       const forearmGroup = new THREE.Group();
-      const lowerSleeve = new THREE.Mesh(
-        createAnatomicalLathe([[0.042, 0.0], [0.042, FOREARM_LEN * 0.28], [0.033, FOREARM_LEN * 0.85], [0.028, FOREARM_LEN - 0.012]], 20),
-        matSweater
-      );
-      lowerSleeve.castShadow = true;
-      forearmGroup.add(lowerSleeve);
-
-      const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.029, 0.024, 18), matCuff);
-      wristCuff.position.y = FOREARM_LEN - 0.018;
-      forearmGroup.add(wristCuff);
+      const forearmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.025, FOREARM_LEN, 16), matSkin);
+      forearmMesh.position.y = FOREARM_LEN * 0.5;
+      forearmMesh.castShadow = true;
+      forearmGroup.add(forearmMesh);
       avatarRoot.add(forearmGroup);
 
-      const wristJoint = new THREE.Mesh(new THREE.SphereGeometry(0.022, 14, 14), matSkin);
+      const wristJoint = new THREE.Mesh(new THREE.SphereGeometry(0.025, 14, 14), matSkin);
       avatarRoot.add(wristJoint);
 
       const handRig = createArticulatedHand(side);
@@ -725,27 +485,25 @@
       });
     }
 
-    function applyExpressionRig(expr, tNow, mouthing, gazeTarget) {
+    function applyExpressionRig(expr, tNow, mouthing) {
       const bRaise = expr.browRaise || 0, bFurrow = expr.browFurrow || 0;
       const smile = expr.smile || 0, frown = expr.frown || 0;
       const open = Math.min(0.85, (expr.mouthOpen || 0) + (mouthing ? mouthing.open : 0));
       const widthMod = mouthing ? mouthing.width : 0;
 
-      const browY = 0.036 + bRaise * 0.010 - bFurrow * 0.007;
+      const browY = 0.043 + bRaise * 0.011 - bFurrow * 0.008;
       faceRig.leftBrow.position.y = browY;
       faceRig.rightBrow.position.y = browY;
       faceRig.leftBrow.rotation.z = -bFurrow * 0.24 + bRaise * 0.10;
       faceRig.rightBrow.rotation.z = bFurrow * 0.24 - bRaise * 0.10;
 
-      const mouthW = Math.max(0.76, 1.0 + smile * 0.20 - open * 0.12 + widthMod);
+      const mouthW = Math.max(0.70, 1.0 + smile * 0.24 - open * 0.14 + widthMod);
       faceRig.upperLip.scale.x = mouthW;
       faceRig.lowerLip.scale.x = mouthW;
-      faceRig.upperLip.position.y = 0.0022 + open * 0.005 + smile * 0.0018 - frown * 0.002;
-      faceRig.lowerLip.position.y = -0.0022 - open * 0.007 - smile * 0.0018 + frown * 0.002;
-      const showInside = open > 0.07;
-      faceRig.mouthCavity.visible = showInside;
-      faceRig.mouthCavity.scale.set(mouthW * 0.9, 0.35 + open * 1.8, 0.45);
-      faceRig.teeth.visible = open > 0.11;
+      faceRig.upperLip.position.y = 0.0035 + open * 0.0065 + smile * 0.002 - frown * 0.002;
+      faceRig.lowerLip.position.y = -0.0035 - open * 0.0085 - smile * 0.002 + frown * 0.002;
+      faceRig.mouthCavity.scale.y = Math.max(0.2, 0.4 + open * 3.0);
+      faceRig.mouthCavity.scale.x = mouthW * 0.85;
 
       blinkTimer += 0.016;
       let blinkAmt = 0;
@@ -754,16 +512,9 @@
         if (p < 1.0) blinkAmt = Math.sin(p * Math.PI);
         else { blinkTimer = 0; nextBlinkAt = 2.6 + Math.random() * 3.0; }
       }
-      const lidClose = -Math.PI * 0.44 + blinkAmt * 0.88 + bFurrow * 0.10;
+      const lidClose = -Math.PI * 0.42 + blinkAmt * 0.85 + bFurrow * 0.10;
       faceRig.leftEyelid.rotation.x = lidClose;
       faceRig.rightEyelid.rotation.x = lidClose;
-
-      const gx = gazeTarget ? Math.max(-0.08, Math.min(0.08, gazeTarget.x * 0.18)) : 0;
-      const gy = gazeTarget ? Math.max(-0.08, Math.min(0.06, (gazeTarget.y - 1.56) * 0.18)) : 0;
-      faceRig.irises.forEach((ip) => {
-        ip.rotation.y += (gx - ip.rotation.y) * 0.12;
-        ip.rotation.x += (-gy - ip.rotation.x) * 0.12;
-      });
 
       const nodWave = (expr.headNod || 0) * Math.sin(tNow * 6.0) * 0.14;
       const shakeWave = (expr.headShake || 0) * Math.sin(tNow * 7.5) * 0.22;
@@ -816,7 +567,10 @@
 
     function renderGlossStrip(timeline, activeIdx) {
       const strip = document.getElementById("gloss-strip");
-      if (!timeline || timeline.length === 0) { strip.innerHTML = ""; return; }
+      if (!timeline || timeline.length === 0) {
+        strip.innerHTML = "";
+        return;
+      }
       strip.innerHTML = timeline.map((item, i) => {
         const cls = ["gloss-pill", item.type === "fingerspell" ? "fs" : "", i === activeIdx ? "active" : ""].join(" ");
         const label = item.type === "fingerspell" && item.char ? `${item.char}` : item.gloss;
@@ -883,46 +637,41 @@
     const handPipCam = new THREE.PerspectiveCamera(34, 176 / 130, 0.1, 15);
     const pipLookTarget = new THREE.Vector3(0, 1.26, 0.28);
 
-    // Smooth dual-tone spline ribbons matching VaaniSign cyan + violet trails
-    function createSmoothTrail(hexColor) {
-      const rawCount = 16;
-      const curvePts = Array.from({ length: rawCount }, () => new THREE.Vector3(0, 1.0, 0.15));
-      const outCount = 48;
-      const positions = new Float32Array(outCount * 3);
-      const colors = new Float32Array(outCount * 3);
+    function createTrailRibbon(hexColor) {
+      const count = 28;
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
       const c = new THREE.Color(hexColor);
-      for (let i = 0; i < outCount; i++) {
-        const fade = Math.pow(i / (outCount - 1), 1.4);
+      for (let i = 0; i < count; i++) {
+        const fade = i / (count - 1);
         colors[i * 3] = c.r * fade; colors[i * 3 + 1] = c.g * fade; colors[i * 3 + 2] = c.b * fade;
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.90 }));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
       line.frustumCulled = false;
       scene.add(line);
-      return { rawCount, curvePts, outCount, positions, geo, line, initialized: false };
+      return { count, positions, geo, line, initialized: false };
     }
-    const rTrailCyan = createSmoothTrail(0x38bdf8);
-    const rTrailViolet = createSmoothTrail(0xa78bfa);
-    const lTrailViolet = createSmoothTrail(0xa78bfa);
+    const rTrail = createTrailRibbon(0x38bdf8);
+    const lTrail = createTrailRibbon(0xa78bfa);
 
-    function updateSmoothTrail(trail, vecPos, visible) {
+    function updateTrail(trail, vecPos, visible) {
       trail.line.visible = visible && showMotionTrails;
       if (!trail.initialized) {
-        trail.curvePts.forEach((p) => p.copy(vecPos));
+        for (let i = 0; i < trail.count; i++) {
+          trail.positions[i * 3] = vecPos.x; trail.positions[i * 3 + 1] = vecPos.y; trail.positions[i * 3 + 2] = vecPos.z;
+        }
         trail.initialized = true;
       } else {
-        for (let i = 0; i < trail.rawCount - 1; i++) trail.curvePts[i].copy(trail.curvePts[i + 1]);
-        trail.curvePts[trail.rawCount - 1].copy(vecPos);
-      }
-      if (!trail.line.visible) return;
-      const curve = new THREE.CatmullRomCurve3(trail.curvePts);
-      const sampled = curve.getPoints(trail.outCount - 1);
-      for (let i = 0; i < sampled.length; i++) {
-        trail.positions[i * 3] = sampled[i].x;
-        trail.positions[i * 3 + 1] = sampled[i].y;
-        trail.positions[i * 3 + 2] = sampled[i].z;
+        for (let i = 0; i < trail.count - 1; i++) {
+          trail.positions[i * 3] = trail.positions[(i + 1) * 3];
+          trail.positions[i * 3 + 1] = trail.positions[(i + 1) * 3 + 1];
+          trail.positions[i * 3 + 2] = trail.positions[(i + 1) * 3 + 2];
+        }
+        const last = (trail.count - 1) * 3;
+        trail.positions[last] = vecPos.x; trail.positions[last + 1] = vecPos.y; trail.positions[last + 2] = vecPos.z;
       }
       trail.geo.attributes.position.needsUpdate = true;
     }
@@ -934,11 +683,11 @@
       const ch = word[idx] || "";
       const env = Math.sin(Math.min(1, phase) * Math.PI);
       const pulse = Math.abs(Math.sin(phase * Math.PI * Math.max(2, Math.min(5, word.length * 0.6))));
-      if ("AO".includes(ch)) return { open: 0.30 * env * pulse, width: -0.05 * env };
-      if ("EI".includes(ch)) return { open: 0.18 * env * pulse, width: 0.14 * env };
-      if ("U".includes(ch)) return { open: 0.16 * env * pulse, width: -0.12 * env };
+      if ("AO".includes(ch)) return { open: 0.34 * env * pulse, width: -0.06 * env };
+      if ("EI".includes(ch)) return { open: 0.20 * env * pulse, width: 0.16 * env };
+      if ("U".includes(ch)) return { open: 0.18 * env * pulse, width: -0.14 * env };
       if ("BMP".includes(ch)) return { open: 0.02, width: -0.04 };
-      return { open: 0.14 * env * pulse, width: 0.04 * env };
+      return { open: 0.16 * env * pulse, width: 0.04 * env };
     }
 
     let liveMirrorActive = false;
@@ -1026,16 +775,13 @@
       targetLQuat.setFromEuler(_tmpEuler);
       curLQuat.slerp(targetLQuat, blendRate);
 
-      const twistGoal = currentStep ? Math.max(-0.08, Math.min(0.08, (curRPos.x + (targetPose.lHand !== "REST" ? curLPos.x : 0)) * 0.16)) : 0;
-      torsoGroup.rotation.y += (twistGoal - torsoGroup.rotation.y) * 0.08;
-
       const bodyYOffset = torsoGroup.position.y;
       const rLift = Math.max(0, (curRPos.y - 1.36) * 0.14);
       const lLift = Math.max(0, (curLPos.y - 1.36) * 0.14);
       const rFwd = Math.max(0, (curRPos.z - 0.25) * 0.12);
       const lFwd = Math.max(0, (curLPos.z - 0.25) * 0.12);
-      solveArmIK(rightArm, new THREE.Vector3(-0.205, 1.38 + bodyYOffset + rLift, rFwd), curRPos);
-      solveArmIK(leftArm, new THREE.Vector3(0.205, 1.38 + bodyYOffset + lLift, lFwd), curLPos);
+      solveArmIK(rightArm, new THREE.Vector3(-0.21, 1.38 + bodyYOffset + rLift, rFwd), curRPos);
+      solveArmIK(leftArm, new THREE.Vector3(0.21, 1.38 + bodyYOffset + lLift, lFwd), curLPos);
 
       rightArm.handRig.root.quaternion.copy(curRQuat);
       leftArm.handRig.root.quaternion.copy(curLQuat);
@@ -1047,23 +793,15 @@
         applyHandPose(leftArm.handRig, 1, targetPose.lHand, blendRate);
       }
 
-      const rTipWorld = new THREE.Vector3(0, 0.145, 0).applyQuaternion(curRQuat).add(curRPos);
-      const rThumbWorld = new THREE.Vector3(-0.045, 0.075, 0.025).applyQuaternion(curRQuat).add(curRPos);
-      const lTipWorld = new THREE.Vector3(0, 0.145, 0).applyQuaternion(curLQuat).add(curLPos);
-      const signingActive = Boolean(currentStep || liveMirrorActive);
-      updateSmoothTrail(rTrailCyan, rTipWorld, signingActive);
-      updateSmoothTrail(rTrailViolet, rThumbWorld, signingActive);
-      updateSmoothTrail(lTrailViolet, lTipWorld, Boolean((currentStep && targetPose.lHand !== "REST") || (liveMirrorActive && mirrorLPos)));
+      const rTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curRQuat).add(curRPos);
+      const lTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curLQuat).add(curLPos);
+      updateTrail(rTrail, rTipWorld, Boolean(currentStep || liveMirrorActive));
+      updateTrail(lTrail, lTipWorld, Boolean((currentStep && targetPose.lHand !== "REST") || (liveMirrorActive && mirrorLPos)));
 
       for (const k of Object.keys(currentExpr)) {
         currentExpr[k] += ((targetExpr[k] || 0) - currentExpr[k]) * Math.min(1, dt * 8.0);
       }
-      applyExpressionRig(
-        currentExpr,
-        idleTime,
-        currentStep ? computeMouthingViseme(currentStep, phase) : { open: 0, width: 0 },
-        currentStep ? curRPos : null
-      );
+      applyExpressionRig(currentExpr, idleTime, currentStep ? computeMouthingViseme(currentStep, phase) : { open: 0, width: 0 });
 
       const activeMid = curRPos.clone();
       if (targetPose.lHand !== "REST" || (liveMirrorActive && mirrorLPos)) activeMid.add(curLPos).multiplyScalar(0.5);
@@ -1087,7 +825,7 @@
         const px = w - pw - 16, py = h - ph - 62;
         renderer.setViewport(px, py, pw, ph);
         renderer.setScissor(px, py, pw, ph);
-        renderer.setClearColor(0x090e1a, 0.96);
+        renderer.setClearColor(0x0b1324, 0.96);
         renderer.clear();
         renderer.render(scene, handPipCam);
       }
