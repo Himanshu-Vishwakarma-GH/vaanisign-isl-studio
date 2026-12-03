@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISL Studio — Real-Time English Speech to Indian Sign Language 3D Avatar</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="stage-wrap">
+      <div id="canvas-host"></div>
+
+      <!-- PiP Hand Zoom Lens -->
+      <div class="pip-frame" id="pip-frame"><span class="pip-label">HAND ZOOM</span></div>
+
+      <!-- Minimal Floating Top Bar -->
+      <div class="top-bar">
+        <div class="glass-pill">
+          <span class="brand-title">ISL Studio</span>
+          <span class="divider-v"></span>
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">Ready</span>
+        </div>
+
+        <div class="sign-pill-center">
+          <span class="sign-now" id="sign-now">READY</span>
+          <span class="divider-v"></span>
+          <span class="expr-tag" id="expr-badge">NEUTRAL</span>
+          <span class="sign-sub" id="queue-count">0 queued</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn active" id="btn-pip" onclick="togglePipLens()">Zoom</button>
+          <button class="icon-btn active" id="btn-trails" onclick="toggleMotionTrails()">Trails</button>
+          <button class="icon-btn" id="btn-2way" onclick="toggle2WayDrawer()">2-Way</button>
+          <button class="icon-btn" id="btn-studio" onclick="toggleStudioDrawer()">Studio</button>
+        </div>
+      </div>
+
+      <!-- Collapsible 2-Way Webcam Card (Left) -->
+      <div class="webcam-float" id="two-way-card">
+        <div class="sec-label"><span>2-Way Sign-to-Text</span><span>MediaPipe</span></div>
+        <div class="btn-row">
+          <button class="primary" id="btn-webcam-toggle" onclick="toggleWebcamSignMode()">Start Webcam Sign-to-Text</button>
+        </div>
+        <div id="webcam-panel" style="display:none;">
+          <video id="webcam-video" playsinline style="display:none;"></video>
+          <div class="webcam-box">
+            <canvas id="webcam-canvas" width="320" height="240"></canvas>
+            <div class="cam-detect-pill" id="cam-detect-badge">Show hands to webcam...</div>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="secondary" id="btn-mirror-avatar" onclick="mirrorWebcamToAvatar=!mirrorWebcamToAvatar; this.classList.toggle('active', mirrorWebcamToAvatar);">Mirror Hands</button>
+            <button class="secondary" id="btn-auto-tts" onclick="autoSpeakRecognized=!autoSpeakRecognized; this.classList.toggle('active', autoSpeakRecognized);">Auto-Speak</button>
+          </div>
+        </div>
+        <div class="transcript-box" id="sign2text-output">Recognized ISL words will appear here...</div>
+        <div class="btn-row">
+          <button class="secondary" onclick="speakSign2Text()">Speak</button>
+          <button class="secondary" onclick="const t=document.getElementById('sign2text-output').dataset.words; if(t) translateAndSign(t);">Re-Sign</button>
+          <button class="secondary" onclick="clearSign2Text()">Clear</button>
+        </div>
+        <div class="status-msg" id="webcam-status">NAMASTE, HELLO, GOOD, OK, LOVE, HELP, FRIEND, WATER, X, A/E/I/O/U.</div>
+      </div>
+
+      <!-- Collapsible Studio Drawer (Right) -->
+      <div class="drawer" id="studio-drawer">
+        <div class="sec-label"><span>Camera View</span><span>Orbit &amp; Scroll</span></div>
+        <div class="btn-row">
+          <button class="secondary cam-btn active" onclick="setCameraPreset('front', this)">Front</button>
+          <button class="secondary cam-btn" onclick="setCameraPreset('hands', this)">Hands</button>
+          <button class="secondary cam-btn" onclick="setCameraPreset('face', this)">Face</button>
+          <button class="secondary cam-btn" onclick="setCameraPreset('angle', this)">3/4</button>
+        </div>
+
+        <div class="sec-label"><span>Playback</span></div>
+        <div class="slider-row">
+          <span>Speed</span>
+          <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" oninput="setPlaybackSpeed(this.value)" />
+          <strong id="speed-val" style="color:var(--text); min-width:34px;">1.0x</strong>
+        </div>
+        <div class="btn-row">
+          <button class="secondary" id="btn-pause" onclick="togglePause()">Pause</button>
+          <button class="secondary" onclick="replayLast()">Replay</button>
+          <button class="secondary" onclick="clearQueue()">Clear</button>
+        </div>
+
+        <div class="sec-label"><span>Quick Phrases</span><span>ISL SOV</span></div>
+        <div class="chips">
+          <span class="chip" onclick="runSample('Namaste, what is your name?')">What is your name?</span>
+          <span class="chip" onclick="runSample('I am happy to meet you today.')">Happy to meet you</span>
+          <span class="chip" onclick="runSample('Please help me learn Indian Sign Language.')">Learn ISL</span>
+          <span class="chip" onclick="runSample('I do not understand.')">Do not understand</span>
+          <span class="chip" onclick="runSample('Are you my friend?')">Are you my friend?</span>
+          <span class="chip" onclick="runSample('My name is Aarav. Thank you!')">Aarav + Thanks</span>
+          <span class="chip" onclick="runSample('A B C D E F G H I J K L M N O P Q R S T U V W X Y Z')">A–Z Two-Handed</span>
+        </div>
+        <div class="status-msg" id="mic-status">Click <b>Mic</b> for continuous live English speech recognition (en-IN).</div>
+      </div>
+
+      <!-- Floating Bottom Command Dock -->
+      <div class="bottom-dock-wrap">
+        <div class="gloss-float">
+          <div class="transcript-line" id="transcript-box">Loading 3D ISL Studio...</div>
+          <div class="gloss-strip" id="gloss-strip"></div>
+        </div>
+        <div class="command-dock">
+          <button class="dock-btn" id="btn-live-mic" onclick="toggleLiveSpeech()">Mic</button>
+          <input type="text" id="text-input" placeholder="Speak or type English to sign in ISL..." onkeydown="if(event.key==='Enter') submitText()" />
+          <button class="dock-btn send" onclick="submitText()">Sign</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="./js/isl-grammar.js"></script>
+  <script src="./js/avatar-3d.js"></script>
+  <script src="./js/webcam-sign.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
