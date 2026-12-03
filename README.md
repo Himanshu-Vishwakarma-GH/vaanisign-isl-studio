@@ -1,76 +1,115 @@
-# ISL Studio — Real-Time English Speech to Indian Sign Language (ISL) 3D Avatar
+<div align="center">
 
-A real-time, browser-native **3D Indian Sign Language (ISL) Avatar** with articulated 5-finger hands, facial Non-Manual Markers (NMMs), English-to-ISL SOV grammar translation, and **2-Way Webcam Sign-to-Text**.
+<img src="./assets/hero-banner.jpg" alt="VaaniSign — Real-Time English Speech to Indian Sign Language 3D Studio" width="100%" />
 
-Designed for **zero-backend static deployment on Vercel** (with automatic HTTPS so browser Microphone & Webcam APIs work out of the box).
+# VaaniSign — Real-Time Speech to Indian Sign Language (ISL) 3D Studio
+
+**Bidirectional AI Accessibility Platform: Real-Time English Speech → 3D Articulated ISL Avatar &amp; Webcam Sign-to-Speech**
+
+[![Three.js](https://img.shields.io/badge/3D_Engine-Three.js_r147-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![MediaPipe](https://img.shields.io/badge/Hand_Tracking-MediaPipe_21pt-0097A7?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
+[![ISL](https://img.shields.io/badge/Sign_Language-Indian_Sign_Language_(ISL)-38BDF8?style=for-the-badge)](#linguistic-engineering)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel_Static_HTTPS-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/new)
+
+</div>
 
 ---
 
-## Features
-- **3D Articulated Signer (Three.js):**
-  - 2-Bone Analytical Arm IK with shoulder elevation & forward follow-through
-  - Per-joint `[MCP, PIP, DIP]` 5-finger + 3-axis thumb kinematics (`PINCH`, `O_SHAPE`, `RING_G`, `CLAW`, `BENT_V`, `L_SHAPE`, `Y_SHAPE`, `THUMB_UP`, `FIST`, `FLAT`, `OPEN`, `CUP`)
-  - Quaternion (`YXZ`) slerp wrist blending and bell-enveloped dynamic motions
-- **Visual Clarity Pack:**
-  - **Picture-in-Picture Hand Zoom Lens** that auto-tracks the active signing hands
-  - **3D Fingertip Motion Trails** (right & left hand ribbon paths)
-  - **Lip-Sync / ISL Mouthing** blended with emotional NMM facial expressions (`QUESTION_WH`, `QUESTION_YN`, `NEGATION`, `HAPPY`, `SAD`, `ANGRY`, `GREETING`, `THINKING`)
-- **English → ISL Grammar Engine (`js/isl-grammar.js`):**
-  - Time-first topic placement, Subject–Object–Verb (SOV) reordering, sentence-final negation & WH-questions
-  - **85 core ISL signs** + **36 two-handed ISL fingerspelling (A–Z) & number (0–9)** configurations
-- **2-Way Webcam Sign-to-Text (`js/webcam-sign.js`):**
-  - MediaPipe 21-point hand landmark tracking in WebAssembly
-  - Recognizes `NAMASTE`, `HELLO`, `GOOD`, `OK`, `LOVE`, `WHY`, `NO`, `HELP`, `FRIEND`, `WATER`, `X`, `L`, and two-handed ISL vowels (`A`, `E`, `I`, `O`, `U`)
-  - Optional **Mirror Hands to Avatar** & **Auto-Speak (TTS)**
+## Product Overview
+
+**VaaniSign** is a zero-backend, browser-native **two-way Indian Sign Language (ISL) studio** built for real-time accessibility. Unlike generic sign translators that substitute one-handed ASL alphabets, VaaniSign models **authentic Indian Sign Language** — combining **Subject–Object–Verb (SOV) grammar reordering**, **two-handed ISL fingerspelling (`A–Z`)**, **Non-Manual Markers (NMMs)** on a 3D expressive face, and **real-time MediaPipe 21-point webcam recognition** running at **60 FPS** directly in the browser.
+
+### Why VaaniSign?
+- **Zero Server Latency & Privacy-First:** 3D inverse kinematics, NLP gloss reordering, Web Speech recognition (`en-IN`), and MediaPipe WASM hand tracking all execute on-device in the browser.
+- **Built for Visual Clarity:** An auto-framing **Picture-in-Picture Hand Zoom Lens** lets users watch facial NMM cues and close-up finger articulation simultaneously.
+- **Deployable Anywhere:** Ships as a pure static HTTPS web application (Vercel / GitHub Pages / Netlify) with `Permissions-Policy` preconfigured for microphone and camera access.
+
+---
+
+## System Architecture & 2-Way AI Pipeline
+
+<div align="center">
+  <img src="./assets/pipeline-showcase.jpg" alt="VaaniSign 2-Way Indian Sign Language Pipeline" width="100%" />
+</div>
+
+```mermaid
+flowchart LR
+    subgraph S2S["Speech / Text to ISL (60 FPS 3D)"]
+        A["English Voice (Web Speech en-IN)<br/>or Text Input"] --> B["ISL SOV Grammar Engine<br/>(js/isl-grammar.js)"]
+        B -->|"Time-First + SOV + WH/NEG<br/>+ 2-Handed Fingerspelling"| C["Timeline & NMM Sequencer"]
+        C --> D["Three.js 3D Avatar<br/>2-Bone Arm IK + YXZ Slerp"]
+        D --> E["Per-Joint Finger Rig<br/>PiP Zoom + Trails + Mouthing"]
+    end
+
+    subgraph W2T["2-Way Webcam Sign-to-Text"]
+        F["Webcam Video Stream"] --> G["MediaPipe Hands (WASM)<br/>21 Landmarks x 2 Hands"]
+        G --> H["Geometric ISL Classifier<br/>+ Temporal Debouncer"]
+        H --> I["Live Gloss Buffer &<br/>Web Speech TTS (en-IN)"]
+        G -.->|"Optional Live Mirror"| D
+    end
+```
+
+---
+
+## Key Engineering Highlights
+
+### 1. 3D Kinematic Signer (`js/avatar-3d.js`)
+- **Analytical 2-Bone Arm Inverse Kinematics:** Solves `shoulder -> elbow -> wrist` positions in real time with anatomical elbow pole vectors and dynamic shoulder elevation/forward follow-through.
+- **Per-Joint Hand & 3-Axis Thumb Rig:** Independent `[MCP, PIP, DIP]` flexion across all fingers plus `[abduct, opposition, bend]` thumb kinematics across **20 sculpted handshapes** (`PINCH`, `O_SHAPE`, `RING_G`, `CLAW`, `BENT_V`, `L_SHAPE`, `Y_SHAPE`, `THUMB_UP`, `FIST`, `FLAT`, `OPEN`, `CUP`, etc.).
+- **Quaternion `YXZ` Slerp & Bell-Enveloped Motions:** Eliminates wrist gimbal flips and pose snapping by blending wrist quaternions and modulating cyclic motions (`wave`, `circle`, `tap`, `nod`, `shake`) with a smooth sine envelope.
+
+### 2. Linguistic & NMM Engine (`js/isl-grammar.js`, `js/isl-assets.json`)
+- **English → ISL SOV Reordering:** Extracts time markers (`TODAY`, `TOMORROW`, `NOW`) to topic-first position, strips English copulas/articles (`is`, `am`, `are`, `a`, `the`), reorders clauses into **Subject–Object–Verb**, and moves negation/WH-words to sentence-final position.
+- **Facial Non-Manual Markers (NMMs) & Lip-Sync:** Drives eyebrow raise/furrow, periodic blinking, smiles/frowns, head nods/shakes/tilts (`QUESTION_WH`, `QUESTION_YN`, `NEGATION`, `HAPPY`, `SAD`, `ANGRY`, `GREETING`, `THINKING`), and syllable-level lip mouthing.
+- **Lexicon + Two-Handed ISL Fingerspelling:** **85 core ISL word/phrase signs** + **36 two-handed ISL fingerspelling (`A–Z`) and digit (`0–9`)** poses for out-of-vocabulary words.
+
+### 3. Visual Clarity & 2-Way Recognition (`js/webcam-sign.js`)
+- **PiP Hand Zoom Lens:** Dual-pass WebGL scissor/viewport rendering (`handPipCam`) that tracks the active hand midpoint in real time.
+- **3D Motion Trails:** Vertex-colored `THREE.Line` fingertip ribbons highlighting directional and circular sign paths.
+- **2-Way MediaPipe Sign-to-Text + Live Avatar Mirroring:** Detects single- and two-handed ISL signs (`NAMASTE`, `HELLO`, `GOOD`, `OK`, `LOVE`, `HELP`, `FRIEND`, `WATER`, `X`, `L`, and two-handed ISL vowels `A, E, I, O, U`), speaks recognized words aloud via Web Speech Synthesis, and can mirror user hand poses directly onto the 3D avatar.
 
 ---
 
 ## Project Structure
 
 ```text
-isl-studio-web/
-├── index.html          # Main application shell & floating glass UI
-├── vercel.json         # Static Vercel config + Mic/Camera Permissions-Policy headers
-├── .gitignore          # Standard exclusions
-├── README.md           # Documentation & deployment guide
+vaanisign-isl-studio/
+├── index.html             # Modern minimal glass UI shell
+├── vercel.json            # Static HTTPS config & Mic/Camera Permissions-Policy headers
+├── .gitignore             # Git exclusions
+├── README.md              # Product & engineering documentation
+├── assets/
+│   ├── hero-banner.jpg    # Product showcase banner
+│   └── pipeline-showcase.jpg # 2-Way AI pipeline illustration
 ├── css/
-│   └── styles.css      # Modern minimal dark-glass styling
+│   └── styles.css         # Dark-glass UI styling & collapsible studio drawers
 └── js/
-    ├── isl-assets.json # Handshapes, expressions, 85 ISL signs, A-Z two-handed fingerspelling
-    ├── isl-grammar.js  # English -> ISL SOV grammar & fingerspelling expander
-    ├── avatar-3d.js    # Three.js rig, 2-bone IK, PiP zoom, motion trails & lip-sync
-    ├── webcam-sign.js  # MediaPipe 21-point 2-way sign recognition & mirroring
-    └── app.js          # Web Speech API (en-IN) & UI drawer controller
+    ├── isl-assets.json    # Handshapes, NMM expressions, 85 ISL signs, A-Z & 0-9 poses
+    ├── isl-grammar.js     # Pure-JS English -> ISL SOV grammar & fingerspelling engine
+    ├── avatar-3d.js       # Three.js rig, 2-bone IK, PiP zoom, motion trails & lip-sync
+    ├── webcam-sign.js     # MediaPipe 21-point 2-way sign recognition & avatar mirroring
+    └── app.js             # Web Speech API (en-IN) & floating dock controller
 ```
 
 ---
 
-## Run Locally
+## Quick Start (Local)
 
-Because `app.js` fetches `./js/isl-assets.json`, serve the folder with any static HTTP server:
+Serve over HTTP (required for `fetch('./js/isl-assets.json')`; `localhost` also enables browser Microphone & Webcam permissions):
 
 ```bash
-cd isl-studio-web
+git clone https://github.com/Himanshu-Vishwakarma-GH/vaanisign-isl-studio.git
+cd vaanisign-isl-studio
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in Chrome or Edge (localhost supports Mic & Webcam permissions).
+Open `http://localhost:8080` in **Google Chrome** or **Microsoft Edge**.
 
 ---
 
-## Deploy to GitHub & Vercel
+## Deploy on Vercel (1-Minute Setup)
 
-### 1. Push to GitHub
-```bash
-git init
-git add .
-git commit -m "Initial commit: ISL Studio 3D Avatar"
-git branch -M main
-git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
-git push -u origin main
-```
-
-### 2. Deploy on Vercel
-1. Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repository.
-2. Leave **Framework Preset** as **Other** (pure static site) and **Output Directory** as `.` (root).
-3. Click **Deploy** — Vercel serves your app over HTTPS automatically, enabling live English speech recognition and MediaPipe webcam tracking.
+1. Push this repository to GitHub.
+2. Open [vercel.com/new](https://vercel.com/new) and import the repository.
+3. Set **Framework Preset** to `Other` and **Output Directory** to `.`.
+4. Click **Deploy** — Vercel provisions automatic HTTPS so live Microphone & Webcam features work immediately.
