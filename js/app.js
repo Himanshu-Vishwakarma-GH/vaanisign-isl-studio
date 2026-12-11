@@ -85,6 +85,18 @@ function toggleMotionTrails() {
   if (avatarCtrl) avatarCtrl.toggleMotionTrails();
 }
 
+function toggleAvatarMode() {
+  if (avatarCtrl && typeof avatarCtrl.toggleAvatarMode === "function") {
+    avatarCtrl.toggleAvatarMode();
+  }
+}
+
+function setAvatarMode(mode) {
+  if (avatarCtrl && typeof avatarCtrl.setAvatarMode === "function") {
+    avatarCtrl.setAvatarMode(mode);
+  }
+}
+
 function toggleStudioDrawer() {
   const d = document.getElementById("studio-drawer");
   const open = d.classList.toggle("open");

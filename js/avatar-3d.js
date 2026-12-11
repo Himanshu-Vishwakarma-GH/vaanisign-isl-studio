@@ -31,7 +31,14 @@
     let targetExpr = Object.assign({}, EXPRESSIONS.NEUTRAL);
     let blinkTimer = 0;
     let nextBlinkAt = 2.8;
+    let lastBlinkAmt = 0;
     let idleTime = 0;
+    let avatarMode = "classic";
+    let isLoadingGLB = false;
+    try {
+      const savedMode = localStorage.getItem("vaanisign_avatar_mode");
+      if (savedMode === "realistic" || savedMode === "classic") avatarMode = savedMode;
+    } catch (_) {}
 
     function clonePose(p) {
       return {
@@ -57,6 +64,9 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.autoClear = false;
+    renderer.outputEncoding = THREE.LinearEncoding;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.toneMappingExposure = 1.0;
     host.appendChild(renderer.domElement);
 
     scene.add(new THREE.AmbientLight(0xdbeafe, 0.68));
@@ -513,6 +523,7 @@
         else { blinkTimer = 0; nextBlinkAt = 2.6 + Math.random() * 3.0; }
       }
       const lidClose = -Math.PI * 0.42 + blinkAmt * 0.85 + bFurrow * 0.10;
+      lastBlinkAmt = blinkAmt;
       faceRig.leftEyelid.rotation.x = lidClose;
       faceRig.rightEyelid.rotation.x = lidClose;
 
@@ -728,6 +739,82 @@
       });
     }
 
+    const glbDriver = typeof global.createGLBAvatarDriver === "function"
+      ? global.createGLBAvatarDriver(THREE, scene, renderer)
+      : null;
+
+    function syncAvatarModeUI(statusMsg) {
+      const topBtn = document.getElementById("btn-avatar-mode");
+      const btnClassic = document.getElementById("btn-mode-classic");
+      const btnRealistic = document.getElementById("btn-mode-realistic");
+      const modeStatus = document.getElementById("avatar-mode-status");
+      const usingRealistic = avatarMode === "realistic";
+
+      if (topBtn) {
+        topBtn.classList.toggle("active", usingRealistic);
+        topBtn.textContent = isLoadingGLB ? "Loading 3D..." : (usingRealistic ? "Realistic 3D" : "Classic 3D");
+      }
+      if (btnClassic) btnClassic.classList.toggle("active", !usingRealistic);
+      if (btnRealistic) btnRealistic.classList.toggle("active", usingRealistic);
+      if (modeStatus && statusMsg !== undefined) modeStatus.textContent = statusMsg;
+    }
+
+    function applyAvatarVisibility() {
+      const showGLB = Boolean(avatarMode === "realistic" && glbDriver && glbDriver.isReady());
+      avatarRoot.visible = !showGLB;
+      grid.visible = !showGLB;
+      floor.visible = !showGLB;
+      if (glbDriver) glbDriver.setVisible(showGLB);
+      renderer.outputEncoding = showGLB ? THREE.sRGBEncoding : THREE.LinearEncoding;
+      renderer.toneMapping = showGLB ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+      renderer.toneMappingExposure = showGLB ? 1.08 : 1.0;
+    }
+
+    async function setAvatarMode(mode) {
+      const target = mode === "realistic" ? "realistic" : "classic";
+      avatarMode = target;
+      try { localStorage.setItem("vaanisign_avatar_mode", target); } catch (_) {}
+
+      if (target === "realistic" && glbDriver && !glbDriver.isReady()) {
+        isLoadingGLB = true;
+        syncAvatarModeUI("Loading realistic 3D humanoid (~3 MB)...");
+        try {
+          await glbDriver.load((p) => {
+            syncAvatarModeUI(`Loading realistic 3D humanoid (${Math.round(p * 100)}%)...`);
+          });
+          isLoadingGLB = false;
+          applyAvatarVisibility();
+          syncAvatarModeUI("Realistic 3D Avatar active (MPFB CC0 + ARKit NMMs).");
+        } catch (err) {
+          isLoadingGLB = false;
+          avatarMode = "classic";
+          try { localStorage.setItem("vaanisign_avatar_mode", "classic"); } catch (_) {}
+          applyAvatarVisibility();
+          syncAvatarModeUI("Realistic 3D unavailable (" + err.message + ") — using Classic 3D.");
+        }
+        return avatarMode;
+      }
+
+      isLoadingGLB = false;
+      applyAvatarVisibility();
+      syncAvatarModeUI(
+        target === "realistic"
+          ? "Realistic 3D Avatar active (MPFB CC0 + ARKit NMMs)."
+          : "Classic 3D Avatar active (instant geometric rig)."
+      );
+      return avatarMode;
+    }
+
+    function toggleAvatarMode() {
+      return setAvatarMode(avatarMode === "realistic" ? "classic" : "realistic");
+    }
+
+    if (avatarMode === "realistic") {
+      setAvatarMode("realistic");
+    } else {
+      syncAvatarModeUI("Classic 3D Avatar active (switch anytime).");
+    }
+
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, clock.getDelta());
@@ -793,15 +880,37 @@
         applyHandPose(leftArm.handRig, 1, targetPose.lHand, blendRate);
       }
 
-      const rTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curRQuat).add(curRPos);
-      const lTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curLQuat).add(curLPos);
-      updateTrail(rTrail, rTipWorld, Boolean(currentStep || liveMirrorActive));
-      updateTrail(lTrail, lTipWorld, Boolean((currentStep && targetPose.lHand !== "REST") || (liveMirrorActive && mirrorLPos)));
-
       for (const k of Object.keys(currentExpr)) {
         currentExpr[k] += ((targetExpr[k] || 0) - currentExpr[k]) * Math.min(1, dt * 8.0);
       }
-      applyExpressionRig(currentExpr, idleTime, currentStep ? computeMouthingViseme(currentStep, phase) : { open: 0, width: 0 });
+      const mouthing = currentStep ? computeMouthingViseme(currentStep, phase) : { open: 0, width: 0 };
+      applyExpressionRig(currentExpr, idleTime, mouthing);
+
+      let rTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curRQuat).add(curRPos);
+      let lTipWorld = new THREE.Vector3(0, 0.14, 0).applyQuaternion(curLQuat).add(curLPos);
+
+      if (avatarMode === "realistic" && glbDriver && glbDriver.isReady()) {
+        const glbTips = glbDriver.update({
+          curRPos,
+          curLPos,
+          curRQuat,
+          curLQuat,
+          rHandRig: rightArm.handRig,
+          lHandRig: leftArm.handRig,
+          currentExpr,
+          mouthing,
+          blinkAmt: lastBlinkAmt,
+          idleTime,
+          torsoRotX: torsoGroup.rotation.x,
+        });
+        if (glbTips) {
+          rTipWorld = glbTips.rTipWorld;
+          lTipWorld = glbTips.lTipWorld;
+        }
+      }
+
+      updateTrail(rTrail, rTipWorld, Boolean(currentStep || liveMirrorActive));
+      updateTrail(lTrail, lTipWorld, Boolean((currentStep && targetPose.lHand !== "REST") || (liveMirrorActive && mirrorLPos)));
 
       const activeMid = curRPos.clone();
       if (targetPose.lHand !== "REST" || (liveMirrorActive && mirrorLPos)) activeMid.add(curLPos).multiplyScalar(0.5);
@@ -843,6 +952,9 @@
     return {
       enqueueTranslation,
       setCameraPreset,
+      setAvatarMode,
+      toggleAvatarMode,
+      getAvatarMode: () => avatarMode,
       setPlaybackSpeed: (v) => { playbackSpeed = parseFloat(v) || 1.0; },
       togglePause: () => {
         isPaused = !isPaused;

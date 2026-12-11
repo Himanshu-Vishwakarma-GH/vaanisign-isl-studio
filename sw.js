@@ -1,4 +1,4 @@
-const CACHE_NAME = "vaanisign-pwa-v3";
+const CACHE_NAME = "vaanisign-pwa-v4";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   "/css/styles.css",
   "/js/isl-assets.json",
   "/js/isl-grammar.js",
+  "/js/avatar-glb.js",
   "/js/avatar-3d.js",
   "/js/webcam-features.js",
   "/js/webcam-classifier.js",
@@ -34,18 +35,32 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((resp) => {
+  // Cache-first for large static binary model assets, network-first for code/HTML so updates land immediately
+  if (url.pathname.endsWith(".glb")) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((resp) => {
           if (resp && resp.status === 200) {
             const copy = resp.clone();
             caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
           }
           return resp;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+        });
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
