@@ -102,10 +102,26 @@
           <span class="chip" onclick="runSample('Train ticket price is ₹500')">Train ticket ₹500</span>
           <span class="chip" onclick="runSample('A B C D E F G H I J K L M N O P Q R S T U V W X Y Z')">A–Z Two-Handed</span>
         </div>
+
+        <div class="sec-label"><span>Hinglish &amp; हिंदी</span><span>Bilingual</span></div>
+        <div class="chips">
+          <span class="chip" onclick="runSample('Aap kaise ho?')">Aap kaise ho?</span>
+          <span class="chip" onclick="runSample('Mujhe paani chahiye')">Mujhe paani chahiye</span>
+          <span class="chip" onclick="runSample('Mera naam Aarav hai')">Mera naam Aarav hai</span>
+          <span class="chip" onclick="runSample('Main theek hoon, dhanyavaad')">Main theek hoon</span>
+          <span class="chip" onclick="runSample('मुझे मदद चाहिए')">मुझे मदद चाहिए</span>
+        </div>
+
+        <div class="sec-label"><span>Emergency</span><span>Urgent ISL</span></div>
+        <div class="chips">
+          <span class="chip urgent" onclick="runSample('Emergency! Help me call a doctor')">Call a doctor!</span>
+          <span class="chip urgent" onclick="runSample('Aag lag gayi, police bulao!')">Fire / Police</span>
+          <span class="chip urgent" onclick="runSample('Bahut dard ho raha hai, hospital chalo')">Pain / Hospital</span>
+        </div>
         <div class="btn-row" id="pwa-install-row" style="display:none;">
           <button class="primary" id="btn-install-pwa" onclick="installVaaniSignApp()">Install VaaniSign App</button>
         </div>
-        <div class="status-msg" id="mic-status">Click <b>Mic</b> for continuous live English speech recognition (en-IN).</div>
+        <div class="status-msg" id="mic-status">Click <b>Mic</b> for continuous live English / Hinglish (en-IN) speech recognition.</div>
       </div>
 
       <!-- Floating Bottom Command Dock -->
@@ -116,7 +132,11 @@
         </div>
         <div class="command-dock">
           <button class="dock-btn" id="btn-live-mic" onclick="toggleLiveSpeech()">Mic</button>
-          <input type="text" id="text-input" placeholder="Speak or type English to sign in ISL..." onkeydown="if(event.key==='Enter') submitText()" />
+          <div class="lang-toggle" id="speech-lang-toggle" role="group" aria-label="Speech recognition language">
+            <button type="button" class="lang-btn active" id="btn-lang-en" data-lang="en-IN" onclick="setSpeechLang('en-IN')" title="English / Hinglish (en-IN)">EN</button>
+            <button type="button" class="lang-btn" id="btn-lang-hi" data-lang="hi-IN" onclick="setSpeechLang('hi-IN')" title="Hindi (hi-IN)">HI</button>
+          </div>
+          <input type="text" id="text-input" placeholder="Speak or type English, Hinglish, or हिंदी (e.g. Aap kaise ho?)..." onkeydown="if(event.key==='Enter') submitText()" />
           <button class="dock-btn send" onclick="submitText()">Sign</button>
         </div>
       </div>

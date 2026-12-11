@@ -1,10 +1,12 @@
 /**
- * ISL Studio — App Controller, Web Speech API (en-IN) & UI Drawers
+ * ISL Studio — App Controller, Web Speech API (en-IN / hi-IN) & UI Drawers
  */
 let avatarAssets = null;
 let avatarCtrl = null;
 let recognition = null;
 let liveListening = false;
+let speechLang = "en-IN";
+let switchingSpeechLang = false;
 let deferredInstallPrompt = null;
 
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -98,6 +100,36 @@ function toggle2WayDrawer() {
   document.getElementById("btn-2way").classList.toggle("active", open);
 }
 
+function updateMicStatusPrompt() {
+  const status = document.getElementById("mic-status");
+  if (!status) return;
+  const label = speechLang === "hi-IN" ? "Hindi (hi-IN)" : "English / Hinglish (en-IN)";
+  if (liveListening) {
+    status.textContent = `Listening continuously in ${label}...`;
+  } else {
+    status.innerHTML = `Click <b>Mic</b> for continuous live ${label} speech recognition.`;
+  }
+}
+
+function setSpeechLang(lang) {
+  speechLang = lang === "hi-IN" ? "hi-IN" : "en-IN";
+  const enBtn = document.getElementById("btn-lang-en");
+  const hiBtn = document.getElementById("btn-lang-hi");
+  if (enBtn) enBtn.classList.toggle("active", speechLang === "en-IN");
+  if (hiBtn) hiBtn.classList.toggle("active", speechLang === "hi-IN");
+  updateMicStatusPrompt();
+
+  if (liveListening && recognition) {
+    switchingSpeechLang = true;
+    recognition.lang = speechLang;
+    try {
+      recognition.stop();
+    } catch (_) {
+      switchingSpeechLang = false;
+    }
+  }
+}
+
 function toggleLiveSpeech() {
   const btn = document.getElementById("btn-live-mic");
   const status = document.getElementById("mic-status");
@@ -111,16 +143,18 @@ function toggleLiveSpeech() {
 
   if (liveListening && recognition) {
     liveListening = false;
+    switchingSpeechLang = false;
     recognition.stop();
     btn.textContent = "Mic";
     btn.classList.remove("recording");
     document.getElementById("status-dot").className = "dot";
     document.getElementById("status-text").textContent = "Ready";
+    updateMicStatusPrompt();
     return;
   }
 
   recognition = new SR();
-  recognition.lang = "en-IN";
+  recognition.lang = speechLang;
   recognition.continuous = true;
   recognition.interimResults = true;
 
@@ -130,7 +164,7 @@ function toggleLiveSpeech() {
     btn.classList.add("recording");
     document.getElementById("status-dot").className = "dot live";
     document.getElementById("status-text").textContent = "Listening...";
-    status.textContent = "Listening continuously in English (en-IN)...";
+    updateMicStatusPrompt();
   };
 
   recognition.onresult = (event) => {
@@ -146,7 +180,9 @@ function toggleLiveSpeech() {
   };
 
   recognition.onerror = (e) => {
+    if (switchingSpeechLang && e.error === "aborted") return;
     liveListening = false;
+    switchingSpeechLang = false;
     btn.textContent = "Mic";
     btn.classList.remove("recording");
     document.getElementById("status-dot").className = "dot";
@@ -155,7 +191,9 @@ function toggleLiveSpeech() {
   };
 
   recognition.onend = () => {
+    switchingSpeechLang = false;
     if (liveListening) {
+      recognition.lang = speechLang;
       try { recognition.start(); } catch (_) {}
     }
   };
