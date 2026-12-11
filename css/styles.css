@@ -315,7 +315,9 @@ html, body {
   position: absolute;
   top: 62px;
   left: 16px;
-  width: 270px;
+  width: 282px;
+  max-height: calc(100% - 160px);
+  overflow-y: auto;
   background: var(--glass-strong);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -414,6 +416,137 @@ input[type="range"] { flex: 1; accent-color: var(--accent); }
   border-radius: 6px;
   text-align: center;
 }
+button.secondary.recording {
+  border-color: rgba(239, 68, 68, 0.72);
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.cam-telemetry {
+  margin-top: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cam-fsm-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cam-fsm-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+.cam-fsm-pill.holding {
+  color: #fde68a;
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.12);
+}
+.cam-fsm-pill.committed {
+  color: #bbf7d0;
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.16);
+}
+.cam-fsm-pill.release {
+  color: #bae6fd;
+  border-color: var(--border-hi);
+  background: rgba(56, 189, 248, 0.14);
+}
+.cam-dwell-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.cam-dwell-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  transition: width 0.08s linear;
+}
+.cam-cand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cam-cand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+.cam-cand-row.secondary { opacity: 0.72; }
+.cam-cand-name {
+  min-width: 64px;
+  max-width: 64px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cam-cand-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.cam-cand-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #64748b;
+  transition: width 0.09s ease-out;
+}
+.cam-cand-fill.primary { background: var(--accent); }
+.cam-cand-pct {
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.cam-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 2px;
+}
+.teach-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.teach-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 8px;
+  outline: none;
+  text-transform: uppercase;
+}
+.teach-row input[type="text"]:focus { border-color: var(--border-hi); }
+
 .transcript-box {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);

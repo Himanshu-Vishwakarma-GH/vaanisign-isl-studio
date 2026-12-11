@@ -44,28 +44,78 @@
 
       <!-- Collapsible 2-Way Webcam Card (Left) -->
       <div class="webcam-float" id="two-way-card">
-        <div class="sec-label"><span>2-Way Sign-to-Text</span><span>MediaPipe</span></div>
+        <div class="sec-label"><span>2-Way Sign-to-Text</span><span>MediaPipe 3D</span></div>
         <div class="btn-row">
           <button class="primary" id="btn-webcam-toggle" onclick="toggleWebcamSignMode()">Start Webcam Sign-to-Text</button>
         </div>
         <div id="webcam-panel" style="display:none;">
           <video id="webcam-video" playsinline style="display:none;"></video>
           <div class="webcam-box">
-            <canvas id="webcam-canvas" width="320" height="240"></canvas>
+            <canvas id="webcam-canvas" width="640" height="480"></canvas>
             <div class="cam-detect-pill" id="cam-detect-badge">Show hands to webcam...</div>
+          </div>
+          <div class="cam-telemetry" id="cam-telemetry">
+            <div class="cam-fsm-row">
+              <span class="cam-fsm-pill idle" id="cam-fsm-state">Idle</span>
+              <div class="cam-dwell-track"><div class="cam-dwell-fill" id="cam-dwell-bar"></div></div>
+            </div>
+            <div class="cam-cand-list">
+              <div class="cam-cand-row" id="cam-cand-1">
+                <span class="cam-cand-name" id="cam-cand1-name">—</span>
+                <div class="cam-cand-track"><div class="cam-cand-fill primary" id="cam-cand1-fill"></div></div>
+                <span class="cam-cand-pct" id="cam-cand1-pct">0%</span>
+              </div>
+              <div class="cam-cand-row secondary" id="cam-cand-2">
+                <span class="cam-cand-name" id="cam-cand2-name">—</span>
+                <div class="cam-cand-track"><div class="cam-cand-fill" id="cam-cand2-fill"></div></div>
+                <span class="cam-cand-pct" id="cam-cand2-pct">0%</span>
+              </div>
+            </div>
           </div>
           <div class="btn-row" style="margin-top:6px;">
             <button class="secondary" id="btn-mirror-avatar" onclick="mirrorWebcamToAvatar=!mirrorWebcamToAvatar; this.classList.toggle('active', mirrorWebcamToAvatar);">Mirror Hands</button>
             <button class="secondary" id="btn-auto-tts" onclick="autoSpeakRecognized=!autoSpeakRecognized; this.classList.toggle('active', autoSpeakRecognized);">Auto-Speak</button>
           </div>
         </div>
+
+        <div class="cam-tools">
+          <div class="sec-label"><span>Teach Sign</span><span id="cal-count-badge">0 saved</span></div>
+          <div class="teach-row">
+            <input type="text" id="teach-sign-input" list="teach-sign-list" value="HELLO" placeholder="Sign name..." aria-label="Sign to teach" />
+            <datalist id="teach-sign-list">
+              <option value="HELLO"></option>
+              <option value="STOP"></option>
+              <option value="OK"></option>
+              <option value="NO"></option>
+              <option value="YES"></option>
+              <option value="GOOD"></option>
+              <option value="BAD"></option>
+              <option value="LOVE"></option>
+              <option value="WATER"></option>
+              <option value="PLEASE"></option>
+              <option value="THANK-YOU"></option>
+              <option value="WHY"></option>
+              <option value="NAME"></option>
+              <option value="FOUR"></option>
+              <option value="L"></option>
+              <option value="I"></option>
+              <option value="V"></option>
+            </datalist>
+            <button class="secondary" id="btn-teach-sign" onclick="startTeachSignCapture()">Teach Sign</button>
+            <button class="secondary" id="btn-clear-cal" onclick="clearCalibration()">Clear</button>
+          </div>
+          <div class="btn-row">
+            <button class="secondary" id="btn-record-clip" style="flex:1;" onclick="startRecordClip()">Record Clip (3s JSON)</button>
+          </div>
+        </div>
+
         <div class="transcript-box" id="sign2text-output">Recognized ISL words will appear here...</div>
         <div class="btn-row">
           <button class="secondary" onclick="speakSign2Text()">Speak</button>
           <button class="secondary" onclick="const t=document.getElementById('sign2text-output').dataset.words; if(t) translateAndSign(t);">Re-Sign</button>
           <button class="secondary" onclick="clearSign2Text()">Clear</button>
         </div>
-        <div class="status-msg" id="webcam-status">NAMASTE, HELLO, GOOD, OK, LOVE, HELP, FRIEND, WATER, X, A/E/I/O/U.</div>
+        <div class="status-msg" id="webcam-status">NAMASTE, HELLO, STOP, OK, NO, YES, GOOD, BAD, LOVE, WATER, HELP, FRIEND, X, A/E/I/O/U.</div>
       </div>
 
       <!-- Collapsible Studio Drawer (Right) -->
@@ -147,6 +197,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
   <script src="./js/isl-grammar.js"></script>
   <script src="./js/avatar-3d.js"></script>
+  <script src="./js/webcam-features.js"></script>
+  <script src="./js/webcam-classifier.js"></script>
   <script src="./js/webcam-sign.js"></script>
   <script src="./js/app.js"></script>
 </body>

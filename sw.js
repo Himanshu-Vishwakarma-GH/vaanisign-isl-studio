@@ -1,5 +1,5 @@
-const CACHE_NAME = "vaanisign-pwa-v2";
-const APP_SHELL = [
+const CACHE_NAME = "vaanisign-pwa-v3";
+const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
@@ -7,6 +7,8 @@ const APP_SHELL = [
   "/js/isl-assets.json",
   "/js/isl-grammar.js",
   "/js/avatar-3d.js",
+  "/js/webcam-features.js",
+  "/js/webcam-classifier.js",
   "/js/webcam-sign.js",
   "/js/app.js",
   "/assets/icon-192.png",
@@ -15,7 +17,7 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE)).then(() => self.skipWaiting())
   );
 });
 
